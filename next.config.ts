@@ -25,6 +25,15 @@ const nextConfig: NextConfig = {
     // Multi-segment WordPress archive URLs never reach /[slug]'s redirects
     // lookup, so Google kept reporting them as 404s. Send them to the blog.
     return [
+      // The bare domain served the whole site with 200, a duplicate of www.
+      // GSC listed tertiaryinfotech.com/blog?category=… as "Crawled - currently
+      // not indexed". Send every apex URL to www (query string is kept).
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "tertiaryinfotech.com" }],
+        destination: "https://www.tertiaryinfotech.com/:path*",
+        permanent: true,
+      },
       { source: "/category/:path*", destination: "/blog", permanent: true },
       { source: "/tag/:path*", destination: "/blog", permanent: true },
       { source: "/author/:path*", destination: "/blog", permanent: true },
@@ -41,6 +50,18 @@ const nextConfig: NextConfig = {
         destination,
         permanent: true,
       })),
+    ];
+  },
+  async headers() {
+    // Non-page files (fonts, icons, OG images) were crawled and reported as
+    // "Crawled - currently not indexed". noindex moves them out of that bucket;
+    // they still load normally for browsers and social previews.
+    const noindex = [{ key: "X-Robots-Tag", value: "noindex" }];
+    return [
+      { source: "/_next/static/:path*", headers: noindex },
+      { source: "/favicon.ico", headers: noindex },
+      { source: "/icon-:size.png", headers: noindex },
+      { source: "/opengraph-image", headers: noindex },
     ];
   },
 };

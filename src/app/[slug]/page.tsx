@@ -132,6 +132,15 @@ export default async function CmsPage({
     page.contentHtml?.match(/github\.com\/alfredang\/([A-Za-z0-9._-]+)/)?.[1] ?? page.slug;
   const githubUrl = isPortfolio ? `https://github.com/alfredang/${repo}` : null;
 
+  // Portfolio pages link to service pages with ?source=project-…-foot. Only
+  // the contact form (on / and /contact) reads ?source=, so on any other path
+  // the param just mints a crawlable URL variant: GSC listed dozens of them
+  // as "Crawled - currently not indexed". Keep it for / and /contact only.
+  const contentHtml = (page.contentHtml ?? "").replace(
+    /href="(\/(?!contact\b)[^"?#]+)\?source=[^"#]*"/g,
+    'href="$1"',
+  );
+
   return (
     <>
       <Navbar />
@@ -154,7 +163,7 @@ export default async function CmsPage({
           )}
           <div
             className="prose-dark"
-            dangerouslySetInnerHTML={{ __html: page.contentHtml ?? "" }}
+            dangerouslySetInnerHTML={{ __html: contentHtml }}
           />
         </Container>
 

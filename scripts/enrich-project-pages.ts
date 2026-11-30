@@ -268,10 +268,10 @@ ${features.length > 0 ? `<h2>Key features</h2><ul>${features.map((f) => `<li>${e
 <ul>
   <li><a href="/contact?source=${escapeHtml(ctaSource)}-call">Book a 30-minute scoping call →</a></li>
   <li><a href="/contact?source=${escapeHtml(ctaSource)}-quote">Request a custom-build quote →</a></li>
-  <li><a href="/ai-solutions?source=${escapeHtml(ctaSource)}-aisol">Browse our AI Solutions service →</a></li>
+  <li><a href="/ai-solutions">Browse our AI Solutions service →</a></li>
 </ul>
 
-<p><em>Built and maintained by <a href="https://www.tertiaryinfotech.com">Tertiary Infotech Academy</a> — see our <a href="/ai-solutions?source=${escapeHtml(ctaSource)}-foot">AI Solutions</a>, <a href="/ai-agent-deployment?source=${escapeHtml(ctaSource)}-foot">AI Agent Deployment</a>, and <a href="/training-management-system?source=${escapeHtml(ctaSource)}-foot">Training Management System</a> services.</em></p>
+<p><em>Built and maintained by <a href="https://www.tertiaryinfotech.com">Tertiary Infotech Academy</a> — see our <a href="/ai-solutions">AI Solutions</a>, <a href="/ai-agent-deployment">AI Agent Deployment</a>, and <a href="/training-management-system">Training Management System</a> services.</em></p>
 `.trim();
 }
 
