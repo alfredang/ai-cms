@@ -121,12 +121,16 @@ export default async function CmsPage({
   // Source-tag the embedded lead form so submissions are attributable to this page
   const leadSource = `page-${page.slug}`;
 
-  // Portfolio pages link out to their GitHub repo (alfredang/<slug>).
+  // Portfolio pages link out to their GitHub repo. The slug is not always the
+  // repo name (e.g. /gamified-ai-learning-management-system is alfredang/ai-lms-tms),
+  // so read the repo from the page's own "View on GitHub" link first.
   const [pageCategory] = page.categoryId
     ? await db.select().from(categories).where(eq(categories.id, page.categoryId)).limit(1)
     : [null];
   const isPortfolio = pageCategory ? PORTFOLIO_CATEGORY_SLUGS.has(pageCategory.slug) : false;
-  const githubUrl = isPortfolio ? `https://github.com/alfredang/${page.slug}` : null;
+  const repo =
+    page.contentHtml?.match(/github\.com\/alfredang\/([A-Za-z0-9._-]+)/)?.[1] ?? page.slug;
+  const githubUrl = isPortfolio ? `https://github.com/alfredang/${repo}` : null;
 
   return (
     <>
@@ -143,7 +147,7 @@ export default async function CmsPage({
             >
               <FaGithub className="w-5 h-5 text-white/80 group-hover:text-(--color-cyan) transition" />
               <span className="text-sm font-mono text-white/80 group-hover:text-(--color-cyan) transition">
-                alfredang/{page.slug}
+                alfredang/{repo}
               </span>
               <HiArrowUpRight className="w-4 h-4 text-white/40 group-hover:text-(--color-cyan) transition" />
             </a>

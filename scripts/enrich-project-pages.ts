@@ -13,6 +13,7 @@ import { db } from "../src/db";
 import { pages, categories } from "../src/db/schema";
 import { eq } from "drizzle-orm";
 import { existsSync, readFileSync, writeFileSync } from "fs";
+import { LEGACY_SEO_REDIRECTS } from "../src/lib/legacy-seo-redirects";
 
 type Repo = {
   name: string;
@@ -295,7 +296,16 @@ async function main() {
   const all = await db.select().from(pages);
 
   // Target: every page whose body references a github.com/alfredang/<repo> URL.
-  const targets = all.filter((p) => /github\.com\/alfredang\/([\w.-]+)/i.test(p.contentHtml ?? ""));
+  // Redirected slugs are retired duplicates: never rewrite them back to life.
+  const targets = all.filter(
+    (p) =>
+      !(p.slug in LEGACY_SEO_REDIRECTS) &&
+      /github\.com\/alfredang\/([\w.-]+)/i.test(p.contentHtml ?? ""),
+  );
+  // One page per repo. Two slugs carrying the same README are duplicate
+  // content ("Crawled - currently not indexed" in GSC); the second is skipped
+  // and must be added to LEGACY_SEO_REDIRECTS pointing at the first.
+  const claimed = new Map<string, string>();
 
   console.log(`Pages to enrich: ${targets.length}  (Portfolio category id: ${portfolioCatId})`);
   let updated = 0;
@@ -307,6 +317,12 @@ async function main() {
       console.log(`  ! ${p.slug} → no repo match for "${name}"`);
       continue;
     }
+    const owner = claimed.get(repo.name.toLowerCase());
+    if (owner) {
+      console.log(`  ! ${p.slug} → duplicate of /${owner} (${repo.name}); add it to LEGACY_SEO_REDIRECTS`);
+      continue;
+    }
+    claimed.set(repo.name.toLowerCase(), p.slug);
     const md = await loadReadme(repo);
     const html = buildHtml(repo, p.title || repo.name, md);
     await db
