@@ -28,10 +28,11 @@ const nextConfig: NextConfig = {
       // The bare domain served the whole site with 200, a duplicate of www.
       // GSC listed tertiaryinfotech.com/blog?category=… as "Crawled - currently
       // not indexed". Send every apex URL to www (query string is kept).
+      // robots.txt is excluded: see rewrites() below.
       {
-        source: "/:path*",
+        source: "/:path((?!robots\\.txt).*)",
         has: [{ type: "host", value: "tertiaryinfotech.com" }],
-        destination: "https://www.tertiaryinfotech.com/:path*",
+        destination: "https://www.tertiaryinfotech.com/:path",
         permanent: true,
       },
       { source: "/category/:path*", destination: "/blog", permanent: true },
@@ -52,6 +53,22 @@ const nextConfig: NextConfig = {
       })),
     ];
   },
+  async rewrites() {
+    return {
+      // The apex host must answer robots.txt itself. Redirected to www's file,
+      // Google applied www's facet Disallow rules to apex URLs, so it could
+      // never crawl tertiaryinfotech.com/blog?category=… to see the 308 above;
+      // they stayed "Indexed, though blocked by robots.txt". Every apex URL
+      // redirects, so allowing everything there is safe.
+      beforeFiles: [
+        {
+          source: "/robots.txt",
+          has: [{ type: "host", value: "tertiaryinfotech.com" }],
+          destination: "/robots-apex.txt",
+        },
+      ],
+    };
+  },
   async headers() {
     // Non-page files (fonts, icons, OG images) were crawled and reported as
     // "Crawled - currently not indexed". noindex moves them out of that bucket;
@@ -62,6 +79,7 @@ const nextConfig: NextConfig = {
       { source: "/favicon.ico", headers: noindex },
       { source: "/icon-:size.png", headers: noindex },
       { source: "/opengraph-image", headers: noindex },
+      { source: "/robots-apex.txt", headers: noindex },
     ];
   },
 };
