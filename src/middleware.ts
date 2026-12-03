@@ -10,8 +10,22 @@ const SESSION_COOKIE_NAMES = [
   "authjs.session-token",
 ];
 
+// Only the contact form (on / and /contact) reads ?source= for lead
+// attribution. On any other path the param just minted URL variants that
+// Search Console kept as "Crawled - currently not indexed" (e.g.
+// /ai-solutions?source=project-pong-game-aisol). 308 them to the clean URL.
+function stripsSource(pathname: string) {
+  return pathname !== "/" && pathname !== "/contact" && !pathname.startsWith("/api/");
+}
+
 export default function middleware(req: NextRequest) {
   const { pathname } = req.nextUrl;
+
+  if (req.nextUrl.searchParams.has("source") && stripsSource(pathname)) {
+    const url = req.nextUrl.clone();
+    url.searchParams.delete("source");
+    return NextResponse.redirect(url, 308);
+  }
 
   // Always forward the resolved pathname so AdminLayout (RSC) can detect the
   // login route and skip its own cookie-bounce — otherwise /admin/login loops.
@@ -43,5 +57,13 @@ export default function middleware(req: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/admin", "/admin/:path*"],
+  matcher: [
+    "/admin",
+    "/admin/:path*",
+    // Any page carrying ?source= (stripped above unless it is / or /contact).
+    {
+      source: "/((?!_next/|api/).*)",
+      has: [{ type: "query", key: "source" }],
+    },
+  ],
 };
