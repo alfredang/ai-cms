@@ -40,6 +40,12 @@ const nextConfig: NextConfig = {
       { source: "/author/:path*", destination: "/blog", permanent: true },
       { source: "/:year(\\d{4})/:path*", destination: "/blog", permanent: true },
       { source: "/blog/page/:n(\\d+)", destination: "/blog?page=:n", permanent: true },
+      // Spam sites (reinforcementroofing.com, stars.ne.jp) link to made-up video
+      // files such as /media/mp4/<hash>.mp4?t={seek_to_start_number}. This site
+      // has never served /media or /assets, so they 404'd and failed the GSC
+      // "Not found (404)" validation twice (Dec 12, Dec 19 2026).
+      { source: "/media/:path*", destination: "/", permanent: true },
+      { source: "/assets/:path*", destination: "/", permanent: true },
       // The WP import stored slugs that began with a U+2060 word joiner as
       // "e281a0<slug>"; old links still carry the raw character.
       // Listed first: the word-joiner rule below would otherwise add a hop.
