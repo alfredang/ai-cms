@@ -41,8 +41,11 @@ export async function generateMetadata({
   if (!page) return { title: "Not found" };
   const canonical = page.canonicalUrl ?? `/${page.slug}`;
   const ogImage = page.ogImage ?? "/icon-192.png";
+  const title = page.seoTitle ?? page.title;
   return {
-    title: page.seoTitle ?? page.title,
+    // Many stored SEO titles already end in the brand; the layout template
+    // would add it a second time.
+    title: title.includes("Tertiary Infotech Academy") ? { absolute: title } : title,
     description: page.seoDescription ?? page.excerpt ?? undefined,
     keywords: page.seoKeywords ?? undefined,
     alternates: { canonical },

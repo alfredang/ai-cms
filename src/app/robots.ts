@@ -17,6 +17,10 @@ export default function robots(): MetadataRoute.Robots {
         disallow: [
           "/admin",
           "/api",
+          // Font files. Google filed them as "Crawled - currently not indexed"
+          // pages, and the X-Robots-Tag: noindex header did not clear them
+          // (recrawled 21 Dec 2026, still listed). Pages render fine without.
+          "/_next/static/media/*.woff2$",
           // Faceted blog listings. Every category × tag combination renders a
           // near-duplicate of /blog and self-canonicalises to it, but Google was
           // still crawling ~850 of them ("Alternate page with proper canonical

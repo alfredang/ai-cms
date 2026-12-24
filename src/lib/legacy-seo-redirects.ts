@@ -21,6 +21,7 @@ export const LEGACY_SEO_REDIRECTS: Record<string, string> = {
   "ato-application": "/ssg-ato-application",
   "ato-application-3": "/ssg-ato-application",
   e281a0ato: "/ssg-ato-application",
+  "tertiary-training-management-system": "/training-management-system",
   tpqa: "/tpqa-consultancy",
   "tpqa-2": "/tpqa-consultancy",
   e281a0tpqa: "/tpqa-consultancy",
