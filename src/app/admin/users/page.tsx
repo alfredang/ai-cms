@@ -4,18 +4,12 @@ import { asc, eq } from "drizzle-orm";
 import bcrypt from "bcryptjs";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
-import { getAdminSession } from "@/lib/admin-role";
+import { requireAdmin } from "@/lib/admin-role";
 import { SavedToast } from "@/app/admin/_components/SavedToast";
 
 export const dynamic = "force-dynamic";
 
-async function ensureAdmin() {
-  const session = await getAdminSession();
-  if (!session || session.role !== "admin") {
-    redirect("/admin");
-  }
-  return session;
-}
+const ensureAdmin = () => requireAdmin("/admin/users");
 
 export default async function UsersPage() {
   await ensureAdmin();

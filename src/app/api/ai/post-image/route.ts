@@ -16,7 +16,7 @@ const schema = z.object({
 });
 
 export async function POST(req: Request) {
-  if (!(await isAdminRequest())) {
+  if (!(await isAdminRequest("/admin/posts"))) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
   const parsed = schema.safeParse(await req.json().catch(() => null));

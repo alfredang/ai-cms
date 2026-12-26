@@ -2,6 +2,7 @@ import { db } from "@/db";
 import { settings } from "@/db/schema";
 import { saveBlogSchedule, runNow } from "./actions";
 import { listRecentRuns } from "@/lib/blog-jobs/weekly-blog";
+import { requireAdmin } from "@/lib/admin-role";
 
 export const dynamic = "force-dynamic";
 
@@ -34,6 +35,7 @@ export default async function BlogScheduleSettings({
 }: {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
+  await requireAdmin("/admin/settings/blog-schedule");
   const params = await searchParams;
   const flag = typeof params.ran === "string" ? params.ran : typeof params.saved === "string" ? "saved" : "";
 

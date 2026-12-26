@@ -3,12 +3,15 @@ import { menus, menuItems } from "@/db/schema";
 import { asc, eq, count as drizzleCount } from "drizzle-orm";
 import { revalidatePath } from "next/cache";
 import { MenuBuilder } from "@/components/admin/MenuBuilder";
+import { requireAdmin } from "@/lib/admin-role";
 
 export default async function MenusAdmin() {
+  await requireAdmin("/admin/menus");
   const allMenus = await db.select().from(menus);
 
   async function addItem(formData: FormData) {
     "use server";
+    await requireAdmin("/admin/menus");
     const menuId = Number(formData.get("menuId"));
     const label = String(formData.get("label") ?? "").trim();
     const href = String(formData.get("href") ?? "").trim();
@@ -29,6 +32,7 @@ export default async function MenusAdmin() {
 
   async function deleteItem(formData: FormData) {
     "use server";
+    await requireAdmin("/admin/menus");
     const id = Number(formData.get("id"));
     if (!id) return;
     await db.delete(menuItems).where(eq(menuItems.id, id));
@@ -41,6 +45,7 @@ export default async function MenusAdmin() {
     order: { id: number; parentId: number | null; sortOrder: number }[],
   ) {
     "use server";
+    await requireAdmin("/admin/menus");
     if (!menuId || !Array.isArray(order)) return;
     // Validate every id in order belongs to this menu (defense in depth).
     const existing = await db

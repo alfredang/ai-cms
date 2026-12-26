@@ -58,6 +58,8 @@ Several UI surfaces render from the DB **with a code-level fallback** that takes
 
 `AUTH_SECRET` is load-bearing — it both signs Auth.js sessions **and** derives (via SHA-256) the AES-256-GCM key for the admin credentials vault. Rotating `AUTH_SECRET` makes every encrypted credential undecryptable; if you must rotate it, re-save every credential in `/admin/settings/credentials` afterwards.
 
+Admin access is checked in every entry point, not only in the layout or middleware. Start each admin page and each `"use server"` action with `await requireAdmin("/admin/<area>")` ([src/lib/admin-role.ts](src/lib/admin-role.ts)), and each admin API route with `isAdminRequest("/admin/<area>")`; [src/lib/admin-access.ts](src/lib/admin-access.ts) says which role may open which area. Authors may change only their own posts (`mayEditPosts`). The credentials API returns a masked preview, never a saved value.
+
 Credential lookup pattern, used for Gmail OAuth, Anthropic OAuth, Firecrawl, Tavily — see [src/lib/secrets.ts](src/lib/secrets.ts):
 
 1. `getCredential(key)` first reads `settings` where `key = 'cred:<name>'` and decrypts.

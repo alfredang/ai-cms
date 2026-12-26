@@ -1,10 +1,9 @@
 import type { NextAuthConfig } from "next-auth";
 
-// 10-year session — effectively "never expires" for this internal admin tool.
-// updateAge=0 means every request re-issues the cookie with a fresh 10-year
-// expiry, so an active admin is never logged out (sliding window). The same
+// 90-day session. updateAge=0 means every request re-issues the cookie with a
+// fresh expiry, so an active admin is not logged out (sliding window). The same
 // maxAge is applied to the cookie itself so it survives browser restarts.
-const TEN_YEARS = 60 * 60 * 24 * 365 * 10;
+const SESSION_SEC = 60 * 60 * 24 * 90;
 const useSecureCookie = process.env.NODE_ENV === "production";
 const sessionCookieName = useSecureCookie
   ? "__Secure-authjs.session-token"
@@ -14,7 +13,7 @@ const sessionCookieName = useSecureCookie
 // No DB imports, no bcrypt — those only live in src/lib/auth.ts.
 export const authConfig: NextAuthConfig = {
   trustHost: true,
-  session: { strategy: "jwt", maxAge: TEN_YEARS, updateAge: 0 },
+  session: { strategy: "jwt", maxAge: SESSION_SEC, updateAge: 0 },
   cookies: {
     sessionToken: {
       name: sessionCookieName,
@@ -23,7 +22,7 @@ export const authConfig: NextAuthConfig = {
         sameSite: "lax",
         path: "/",
         secure: useSecureCookie,
-        maxAge: TEN_YEARS,
+        maxAge: SESSION_SEC,
       },
     },
   },

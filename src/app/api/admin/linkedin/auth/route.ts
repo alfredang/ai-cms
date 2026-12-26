@@ -26,7 +26,7 @@ function siteBase(): string {
 }
 
 export async function GET() {
-  if (!(await isAdminRequest())) {
+  if (!(await isAdminRequest("/admin/settings/credentials"))) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
   const clientId = await getCredential("linkedin_client_id");

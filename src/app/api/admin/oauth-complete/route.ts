@@ -6,7 +6,7 @@
  * localhost/Turbopack — see admin-session.ts for the why).
  */
 import { NextResponse } from "next/server";
-import { eq } from "drizzle-orm";
+import { sql } from "drizzle-orm";
 import { auth } from "@/lib/auth";
 import { db } from "@/db";
 import { users } from "@/db/schema";
@@ -15,12 +15,12 @@ import {
   adminCookieOptions,
   mintAdminSessionValue,
 } from "@/lib/admin-session";
+import { safeInternalPath } from "@/lib/safe-path";
 
 export async function GET(req: Request) {
   const session = await auth();
   const url = new URL(req.url);
-  const fromParam = url.searchParams.get("from");
-  const dest = fromParam && fromParam.startsWith("/") ? fromParam : "/admin";
+  const dest = safeInternalPath(url.searchParams.get("from"));
 
   // `req.url` reflects the internal container hostname behind Coolify/Traefik
   // (e.g. https://22884420a3f8:80). Always anchor redirects to the public site
@@ -37,7 +37,7 @@ export async function GET(req: Request) {
   const [row] = await db
     .select()
     .from(users)
-    .where(eq(users.email, session.user.email.toLowerCase()))
+    .where(sql`lower(${users.email}) = ${session.user.email.toLowerCase()}`)
     .limit(1);
   if (!row) {
     return NextResponse.redirect(
@@ -45,7 +45,7 @@ export async function GET(req: Request) {
     );
   }
 
-  const value = mintAdminSessionValue(row.id, row.email);
+  const value = mintAdminSessionValue(row.id, row.email, row.passwordHash);
   const res = NextResponse.redirect(new URL(dest, publicBase));
   res.cookies.set(ADMIN_COOKIE_NAME, value, adminCookieOptions());
   return res;

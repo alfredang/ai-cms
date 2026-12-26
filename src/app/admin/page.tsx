@@ -2,6 +2,7 @@ import Link from "next/link";
 import { db } from "@/db";
 import { pages, posts, leads, tags, postTags } from "@/db/schema";
 import { count, desc, eq, sql } from "drizzle-orm";
+import { canAccessRoute, requireAdmin } from "@/lib/admin-role";
 
 export const dynamic = "force-dynamic";
 
@@ -11,6 +12,8 @@ function shortDate(d: Date | string) {
 }
 
 export default async function AdminDashboard() {
+  const { role } = await requireAdmin("/admin");
+  const showLeads = canAccessRoute(role, "/admin/leads");
   const [
     [pagesCount],
     [postsCount],
@@ -22,8 +25,10 @@ export default async function AdminDashboard() {
   ] = await Promise.all([
     db.select({ c: count() }).from(pages),
     db.select({ c: count() }).from(posts),
-    db.select({ c: count() }).from(leads),
-    db.select({ c: count() }).from(leads).where(eq(leads.status, "new")),
+    showLeads ? db.select({ c: count() }).from(leads) : [{ c: 0 }],
+    showLeads
+      ? db.select({ c: count() }).from(leads).where(eq(leads.status, "new"))
+      : [{ c: 0 }],
     db
       .select({
         id: tags.id,
@@ -48,26 +53,32 @@ export default async function AdminDashboard() {
       .where(eq(posts.status, "published"))
       .orderBy(desc(posts.publishedAt))
       .limit(5),
-    db
-      .select({
-        id: leads.id,
-        name: leads.name,
-        email: leads.email,
-        company: leads.company,
-        source: leads.source,
-        status: leads.status,
-        createdAt: leads.createdAt,
-      })
-      .from(leads)
-      .orderBy(desc(leads.createdAt))
-      .limit(5),
+    showLeads
+      ? db
+          .select({
+            id: leads.id,
+            name: leads.name,
+            email: leads.email,
+            company: leads.company,
+            source: leads.source,
+            status: leads.status,
+            createdAt: leads.createdAt,
+          })
+          .from(leads)
+          .orderBy(desc(leads.createdAt))
+          .limit(5)
+      : [],
   ]);
 
   const stats = [
     { label: "Pages", value: pagesCount.c, href: "/admin/pages" },
     { label: "Posts", value: postsCount.c, href: "/admin/posts" },
-    { label: "Leads", value: leadsCount.c, href: "/admin/leads" },
-    { label: "New leads", value: newLeadsCount.c, href: "/admin/leads" },
+    ...(showLeads
+      ? [
+          { label: "Leads", value: leadsCount.c, href: "/admin/leads" },
+          { label: "New leads", value: newLeadsCount.c, href: "/admin/leads" },
+        ]
+      : []),
   ];
 
   return (
@@ -145,33 +156,35 @@ export default async function AdminDashboard() {
           )}
         </section>
 
-        <section className="glass rounded-xl p-6">
-          <div className="flex items-center justify-between mb-4">
-            <h2 className="font-display text-lg font-semibold">5 Latest Leads</h2>
-            <Link href="/admin/leads" className="text-xs text-(--color-cyan) hover:underline">
-              Manage →
-            </Link>
-          </div>
-          {latestLeads.length === 0 ? (
-            <p className="text-sm text-white/40">No leads yet.</p>
-          ) : (
-            <ul className="space-y-2.5">
-              {latestLeads.map((l) => (
-                <li key={l.id} className="text-sm">
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="font-medium truncate">{l.name}</span>
-                    <span className="text-[10px] font-mono uppercase px-1.5 py-0.5 rounded border border-(--color-cyan)/30 bg-(--color-cyan)/10 text-(--color-cyan)">
-                      {l.status}
-                    </span>
-                  </div>
-                  <div className="text-[11px] font-mono text-white/40 mt-0.5 truncate">
-                    {l.email} {l.source ? `· ${l.source}` : ""} · {shortDate(l.createdAt)}
-                  </div>
-                </li>
-              ))}
-            </ul>
-          )}
-        </section>
+        {showLeads && (
+          <section className="glass rounded-xl p-6">
+            <div className="flex items-center justify-between mb-4">
+              <h2 className="font-display text-lg font-semibold">5 Latest Leads</h2>
+              <Link href="/admin/leads" className="text-xs text-(--color-cyan) hover:underline">
+                Manage →
+              </Link>
+            </div>
+            {latestLeads.length === 0 ? (
+              <p className="text-sm text-white/40">No leads yet.</p>
+            ) : (
+              <ul className="space-y-2.5">
+                {latestLeads.map((l) => (
+                  <li key={l.id} className="text-sm">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="font-medium truncate">{l.name}</span>
+                      <span className="text-[10px] font-mono uppercase px-1.5 py-0.5 rounded border border-(--color-cyan)/30 bg-(--color-cyan)/10 text-(--color-cyan)">
+                        {l.status}
+                      </span>
+                    </div>
+                    <div className="text-[11px] font-mono text-white/40 mt-0.5 truncate">
+                      {l.email} {l.source ? `· ${l.source}` : ""} · {shortDate(l.createdAt)}
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </section>
+        )}
 
         <section className="glass rounded-xl p-6 opacity-70">
           <div className="flex items-center justify-between mb-4">

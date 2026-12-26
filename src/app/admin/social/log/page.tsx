@@ -9,6 +9,7 @@
 import { db } from "@/db";
 import { socialPosts, posts } from "@/db/schema";
 import { desc, eq, isNotNull, or } from "drizzle-orm";
+import { requireAdmin } from "@/lib/admin-role";
 
 export const dynamic = "force-dynamic";
 
@@ -27,6 +28,7 @@ const STATUS_STYLE: Record<string, string> = {
 };
 
 export default async function SocialLogPage() {
+  await requireAdmin("/admin/social");
   // Only rows that actually attempted publication — i.e., have a
   // lastAttemptAt, an externalUrl, or an errorMessage. Drafts in queue but
   // never dispatched aren't "log-worthy" yet.

@@ -6,7 +6,8 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { PostsBulkTable } from "@/components/admin/PostsBulkTable";
 import { PostsFilterBar } from "@/components/admin/PostsFilterBar";
-import { getAdminSession } from "@/lib/admin-role";
+import { requireAdmin } from "@/lib/admin-role";
+import { mayEditPosts } from "@/lib/post-access";
 
 type Search = {
   q?: string;
@@ -32,6 +33,7 @@ export default async function PostsList({
 }: {
   searchParams: Promise<Search>;
 }) {
+  const session = await requireAdmin("/admin/posts");
   const sp = await searchParams;
   const q = (sp.q ?? "").trim();
   const status = sp.status ?? "";
@@ -46,9 +48,8 @@ export default async function PostsList({
   const cat = categorySlug ? allCats.find((c) => c.slug === categorySlug) : null;
 
   // Authors only see their own posts.
-  const session = await getAdminSession();
-  const isAuthor = session?.role === "author";
-  const authorId = isAuthor ? Number(session?.id) : null;
+  const isAuthor = session.role === "author";
+  const authorId = isAuthor ? Number(session.id) : null;
 
   const filters = [] as any[];
   if (isAuthor && authorId) {
@@ -120,8 +121,8 @@ export default async function PostsList({
 
   async function createPost() {
     "use server";
-    const s = await getAdminSession();
-    const aId = s?.id ? Number(s.id) : null;
+    const s = await requireAdmin("/admin/posts");
+    const aId = Number(s.id);
     const [p] = await db
       .insert(posts)
       .values({
@@ -129,7 +130,7 @@ export default async function PostsList({
         title: "Untitled post",
         content: { type: "doc", content: [{ type: "paragraph" }] },
         status: "draft",
-        authorId: aId && !Number.isNaN(aId) ? aId : null,
+        authorId: aId,
       })
       .returning();
     revalidatePath("/admin/posts");
@@ -138,7 +139,9 @@ export default async function PostsList({
 
   async function deleteMany(ids: number[]) {
     "use server";
+    const s = await requireAdmin("/admin/posts");
     if (!Array.isArray(ids) || ids.length === 0) return;
+    if (!(await mayEditPosts(s, ids))) return;
     await db.delete(postTags).where(inArray(postTags.postId, ids));
     await db.delete(posts).where(inArray(posts.id, ids));
     revalidatePath("/admin/posts");
@@ -149,7 +152,8 @@ export default async function PostsList({
 
   async function setFeatured(id: number, featured: boolean) {
     "use server";
-    if (!id) return;
+    const s = await requireAdmin("/admin/posts");
+    if (!id || !(await mayEditPosts(s, [id]))) return;
     await db.update(posts).set({ featured }).where(eq(posts.id, id));
     revalidatePath("/admin/posts");
     revalidatePath("/");

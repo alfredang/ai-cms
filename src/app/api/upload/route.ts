@@ -12,21 +12,36 @@ import { isAdminRequest } from "@/lib/admin-guard";
 import { db } from "@/db";
 import { media } from "@/db/schema";
 import { getR2Config, uploadToR2 } from "@/lib/r2";
+import { MAX_UPLOAD_BYTES, imageMimeFor, isActiveSvg } from "@/lib/upload-image";
 
 const PUBLIC_DIR = path.join(process.cwd(), "public");
 
 export async function POST(req: Request) {
-  if (!(await isAdminRequest())) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-  }
-
   const url = new URL(req.url);
   const asLogo = url.searchParams.get("as-logo") === "1";
+  if (!(await isAdminRequest(asLogo ? "/admin/settings" : "/admin/media"))) {
+    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  }
+  if (Number(req.headers.get("content-length") ?? 0) > MAX_UPLOAD_BYTES + 1024 * 1024) {
+    return NextResponse.json({ error: "File is larger than 25 MB" }, { status: 413 });
+  }
 
   const form = await req.formData();
   const file = form.get("file");
   if (!(file instanceof File)) {
     return NextResponse.json({ error: "No file" }, { status: 400 });
+  }
+  if (file.size > MAX_UPLOAD_BYTES) {
+    return NextResponse.json({ error: "File is larger than 25 MB" }, { status: 413 });
+  }
+  const ext = path.extname(file.name).toLowerCase();
+  const mime = imageMimeFor(ext);
+  if (!mime) {
+    return NextResponse.json({ error: "Only image files can be uploaded" }, { status: 415 });
+  }
+  const buffer = Buffer.from(await file.arrayBuffer());
+  if (isActiveSvg(ext, buffer)) {
+    return NextResponse.json({ error: "This SVG contains scripts; export a plain SVG" }, { status: 415 });
   }
 
   const r2 = await getR2Config();
@@ -40,13 +55,13 @@ export async function POST(req: Request) {
     );
   }
 
-  const ext = path.extname(file.name) || "";
-  const base = path.basename(file.name, ext).replace(/[^a-z0-9-_]/gi, "-");
+  const base = path
+    .basename(file.name, path.extname(file.name))
+    .replace(/[^a-z0-9-_]/gi, "-");
   const filename = `${Date.now()}-${base}${ext}`;
-  const buffer = Buffer.from(await file.arrayBuffer());
 
   const key = `uploads/${filename}`;
-  const publicPath = await uploadToR2(r2, key, buffer, file.type);
+  const publicPath = await uploadToR2(r2, key, buffer, mime);
 
   // Favicons are special: Next.js auto-serves /icon.png, /apple-icon.png,
   // and /favicon.ico from the public directory. Mirror the bytes there so
@@ -66,7 +81,7 @@ export async function POST(req: Request) {
     .values({
       filename,
       path: publicPath,
-      mime: file.type,
+      mime,
       sizeBytes: buffer.byteLength,
       uploadedById: null,
     })

@@ -40,7 +40,7 @@ ${userContext}`;
 }
 
 export async function POST(req: Request) {
-  if (!(await isAdminRequest())) {
+  if (!(await isAdminRequest("/admin/posts"))) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 

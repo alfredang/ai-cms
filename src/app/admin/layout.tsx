@@ -2,7 +2,7 @@ import { headers, cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { ADMIN_COOKIE_NAME } from "@/lib/admin-session";
 import { getSiteBrand } from "@/lib/site-settings";
-import { getAdminSession, canAccessRoute, type AdminRole } from "@/lib/admin-role";
+import { requireAdmin, type AdminRole } from "@/lib/admin-role";
 import { SidebarShell, type NavItem } from "./_components/SidebarShell";
 import { ChatBot } from "@/components/ui/ChatBot";
 
@@ -32,28 +32,10 @@ export default async function AdminLayout({
 
   if (isLoginPage) return <>{children}</>;
 
-  const cookieStore = await cookies();
-  const hasSessionCookie =
-    Boolean(cookieStore.get(ADMIN_COOKIE_NAME)?.value) ||
-    Boolean(cookieStore.get("__Secure-authjs.session-token")?.value) ||
-    Boolean(cookieStore.get("authjs.session-token")?.value);
-
-  if (!hasSessionCookie) {
-    redirect(`/admin/login?from=${encodeURIComponent(pathname || "/admin")}`);
-  }
-
-  const [brand, session] = await Promise.all([getSiteBrand(), getAdminSession()]);
-  // If JWT decode failed but a cookie is present, default to admin (legacy
-  // behaviour) so we don't lock the user out due to a transient hiccup.
-  const role: AdminRole = session?.role ?? "admin";
-  const email = session?.email ?? "";
-
-  // Per-role route enforcement (defense in depth — middleware should already
-  // handle this for non-admin routes, but the layout is the cleanest place
-  // to redirect on a page-level basis).
-  if (pathname && !canAccessRoute(role, pathname)) {
-    redirect("/admin");
-  }
+  // Pages and server actions each call requireAdmin() themselves: a layout is
+  // not re-run on client-side navigation and does not stop its page rendering.
+  const { role, email } = await requireAdmin(pathname || "/admin");
+  const brand = await getSiteBrand();
 
   const items: NavItem[] = ALL_NAV.filter((n) => n.roles.includes(role)).map(
     ({ href, label, icon }) => ({ href, label, icon }),

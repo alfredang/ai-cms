@@ -70,7 +70,7 @@ Built for Tertiary Infotech Academy, the codebase is structured to be re-used as
 - **Pages admin** — search (title/slug), status filter, sort (newest / oldest / A→Z), multi-select with bulk delete + bulk status change, pagination at 25/page; each row has per-row View + Edit
 - **Tags admin** — compact table view with post-count column, search box, sort (popular / name / slug), pagination at 50/page
 - **Dashboard cards** — clickable KPI tiles plus dedicated panels for 10 Most Popular Tags, 5 Latest Posts, and 5 Latest Leads
-- **Encrypted credentials vault** — AES-256-GCM at rest, eye-reveal for admins, one-click env → DB migration
+- **Encrypted credentials vault** — AES-256-GCM at rest, masked previews only (saved values never return to the browser), one-click env → DB migration
 - **Portfolio / Bespoke-Apps pages** — split page-vs-blog categories, a dedicated Portfolio category, lead-gen project pages auto-populated from `alfredang/<repo>` GitHub repos, each carrying a live GitHub repo badge and a lead form
 - **Local ⇄ Remote DB sync** — push menus, settings, pages, posts, taxonomy and redirects from local to production via a bearer-token API (preserving `createdAt`); pull leads from production back to local (`scripts/pull-leads.ts`); idempotent prod-side schema migration runner at `POST /api/admin/sync/migrate`
 

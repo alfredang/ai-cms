@@ -2,8 +2,10 @@ import { db } from "@/db";
 import { media } from "@/db/schema";
 import { desc } from "drizzle-orm";
 import { MediaUploader } from "@/components/admin/MediaUploader";
+import { requireAdmin } from "@/lib/admin-role";
 
 export default async function MediaAdmin() {
+  await requireAdmin("/admin/media");
   const list = await db.select().from(media).orderBy(desc(media.uploadedAt));
   return (
     <div>

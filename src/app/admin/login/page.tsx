@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { signIn } from "next-auth/react";
+import { safeInternalPath } from "@/lib/safe-path";
 
 export default function LoginPage() {
   const [email, setEmail] = useState("");
@@ -11,7 +12,7 @@ export default function LoginPage() {
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
   const params = useSearchParams();
-  const from = params.get("from") ?? "/admin";
+  const from = safeInternalPath(params.get("from"));
   const oauthError = params.get("error");
 
   function onGoogleSignIn() {
@@ -31,7 +32,11 @@ export default function LoginPage() {
         body: JSON.stringify({ email, password }),
       });
       if (!res.ok) {
-        setError("Invalid email or password");
+        setError(
+          res.status === 429
+            ? "Too many attempts. Please try again in 15 minutes."
+            : "Invalid email or password",
+        );
         return;
       }
       window.location.href = from;

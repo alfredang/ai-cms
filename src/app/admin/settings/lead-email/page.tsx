@@ -14,6 +14,7 @@ import {
 import { LEAD_EMAIL_VARIABLES } from "@/lib/email";
 import { SavedToast } from "@/app/admin/_components/SavedToast";
 import { SourceLabelsEditor } from "./SourceLabelsEditor";
+import { requireAdmin } from "@/lib/admin-role";
 
 const KEYS = {
   to: "lead_notification_email",
@@ -50,12 +51,14 @@ async function upsertJson(key: string, value: object) {
 }
 
 export default async function LeadEmailSettingsPage() {
+  await requireAdmin("/admin/settings/lead-email");
   const cfg = await getLeadEmailConfig();
   const ar = await getLeadAutoreplyConfig();
   const sourceLabels = await getLeadSourceLabels();
 
   async function save(formData: FormData) {
     "use server";
+    await requireAdmin("/admin/settings/lead-email");
     await upsertString(KEYS.to, String(formData.get("to") ?? "").trim());
     await upsertString(KEYS.cc, String(formData.get("cc") ?? "").trim());
     await upsertString(KEYS.subject, String(formData.get("subject") ?? "").trim());
@@ -89,6 +92,7 @@ export default async function LeadEmailSettingsPage() {
 
   async function resetDefaults() {
     "use server";
+    await requireAdmin("/admin/settings/lead-email");
     await upsertString(KEYS.to, LEAD_EMAIL_DEFAULTS.to);
     await upsertString(KEYS.cc, LEAD_EMAIL_DEFAULTS.cc);
     await upsertString(KEYS.subject, LEAD_EMAIL_DEFAULTS.subject);

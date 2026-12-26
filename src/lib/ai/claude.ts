@@ -132,6 +132,7 @@ async function runWithPrompt(
       model: "opus",
       fallbackModel: "sonnet",
       maxTurns: 4,
+      tools: [],
       allowedTools: [],
       disallowedTools: ["Bash", "Read", "Write", "Edit", "Glob", "Grep", "WebSearch", "WebFetch"],
     },

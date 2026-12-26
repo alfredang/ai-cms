@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { isAdminRequest } from "@/lib/admin-guard";
+import { maskPreview } from "@/lib/credential-preview";
 import {
   getCredential,
   getCredentialSource,
@@ -50,9 +51,9 @@ function normalizeCredential(raw: string): string {
   return v;
 }
 
-/** GET ?key=<credential>&reveal=1 → returns decrypted value. Admin-only. */
+/** GET ?key=<credential> → source and masked preview. Saved secrets never leave the server. */
 export async function GET(req: Request) {
-  if (!(await isAdminRequest())) {
+  if (!(await isAdminRequest("/admin/settings/credentials"))) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
   const url = new URL(req.url);
@@ -62,11 +63,11 @@ export async function GET(req: Request) {
   }
   const value = await getCredential(key);
   const source = await getCredentialSource(key);
-  return NextResponse.json({ ok: true, key, source, value: value ?? null });
+  return NextResponse.json({ ok: true, key, source, preview: maskPreview(value, key) });
 }
 
 export async function POST(req: Request) {
-  if (!(await isAdminRequest())) {
+  if (!(await isAdminRequest("/admin/settings/credentials"))) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 
@@ -98,7 +99,7 @@ export async function POST(req: Request) {
 }
 
 export async function DELETE(req: Request) {
-  if (!(await isAdminRequest())) {
+  if (!(await isAdminRequest("/admin/settings/credentials"))) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
   const key = new URL(req.url).searchParams.get("key") as CredentialKey | null;

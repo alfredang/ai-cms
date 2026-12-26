@@ -14,10 +14,9 @@ const nextConfig: NextConfig = {
   images: {
     remotePatterns: [
       { protocol: "https", hostname: "www.tertiaryinfotech.com" },
-      // Cloudflare R2 public buckets (logo, uploaded media).
-      { protocol: "https", hostname: "*.r2.dev" },
-      // R2 custom domain / S3 endpoint.
-      { protocol: "https", hostname: "*.r2.cloudflarestorage.com" },
+      // This site's own Cloudflare R2 bucket (logo, uploaded media). Exact host
+      // only: a wildcard would let the image optimiser fetch anyone's bucket.
+      { protocol: "https", hostname: "pub-62aa61537a134e9780c302c6f0795233.r2.dev" },
     ],
   },
   async redirects() {
@@ -80,7 +79,18 @@ const nextConfig: NextConfig = {
     // "Crawled - currently not indexed". noindex moves them out of that bucket;
     // they still load normally for browsers and social previews.
     const noindex = [{ key: "X-Robots-Tag", value: "noindex" }];
+    const security = [
+      { key: "Strict-Transport-Security", value: "max-age=31536000" },
+      { key: "X-Content-Type-Options", value: "nosniff" },
+      { key: "X-Frame-Options", value: "SAMEORIGIN" },
+      { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+      {
+        key: "Content-Security-Policy",
+        value: "frame-ancestors 'self'; base-uri 'self'; object-src 'none'",
+      },
+    ];
     return [
+      { source: "/:path*", headers: security },
       { source: "/_next/static/:path*", headers: noindex },
       { source: "/favicon.ico", headers: noindex },
       { source: "/icon-:size.png", headers: noindex },

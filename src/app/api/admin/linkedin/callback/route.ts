@@ -26,7 +26,7 @@ function back(flag: string, detail?: string): NextResponse {
 }
 
 export async function GET(req: Request) {
-  if (!(await isAdminRequest())) {
+  if (!(await isAdminRequest("/admin/settings/credentials"))) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
   const u = new URL(req.url);

@@ -1,14 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-
-// Cheap presence check only: if a session cookie exists, let the request
-// through and let the server-side `auth()` in AdminLayout do the real
-// validation. Edge-runtime JWT decoding was flaky and was kicking signed-in
-// users back to /admin/login even when the server saw a valid session.
-const SESSION_COOKIE_NAMES = [
-  "ti_admin_session", // primary — our own HMAC cookie, immune to NextAuth hiccups
-  "__Secure-authjs.session-token",
-  "authjs.session-token",
-];
+import { hasSignedAdminSession } from "@/lib/admin-session-edge";
 
 // Only the contact form (on / and /contact) reads ?source= for lead
 // attribution. On any other path the param just minted URL variants that
@@ -18,7 +9,7 @@ function stripsSource(pathname: string) {
   return pathname !== "/" && pathname !== "/contact" && !pathname.startsWith("/api/");
 }
 
-export default function middleware(req: NextRequest) {
+export default async function middleware(req: NextRequest) {
   const { pathname } = req.nextUrl;
 
   if (req.nextUrl.searchParams.has("source") && stripsSource(pathname)) {
@@ -37,10 +28,10 @@ export default function middleware(req: NextRequest) {
   if (!pathname.startsWith("/admin") || pathname === "/admin/login") {
     return passthrough();
   }
-  const hasSession = SESSION_COOKIE_NAMES.some(
-    (name) => req.cookies.get(name)?.value,
-  );
-  if (hasSession) {
+  // First gate only. Every admin page, server action and API route checks the
+  // session and role again (src/lib/admin-role.ts), because middleware is not
+  // guaranteed to see every request variant.
+  if (await hasSignedAdminSession(req)) {
     return passthrough();
   }
   // Diagnostic: list every cookie name the request DID send so we can spot

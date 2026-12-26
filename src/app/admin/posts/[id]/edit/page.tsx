@@ -5,7 +5,8 @@ import { posts, categories, tags, postTags } from "@/db/schema";
 import { eq, inArray } from "drizzle-orm";
 import { PostEditorForm, type PostFormData } from "@/components/admin/PostEditorForm";
 import type { JSONContent } from "@tiptap/react";
-import { getAdminSession } from "@/lib/admin-role";
+import { requireAdmin } from "@/lib/admin-role";
+import { mayEditPosts } from "@/lib/post-access";
 import { createDraftSocialPosts } from "@/lib/social/draft";
 import { dispatchDueSocialPosts } from "@/lib/social/dispatch";
 import { getSocialAutoPublish } from "@/lib/social/settings";
@@ -68,6 +69,7 @@ export default async function EditPost({
 }: {
   params: Promise<{ id: string }>;
 }) {
+  const session = await requireAdmin("/admin/posts");
   const { id } = await params;
   const postId = Number(id);
   if (!Number.isFinite(postId)) notFound();
@@ -75,13 +77,7 @@ export default async function EditPost({
   if (!p) notFound();
 
   // Authors can only edit their own posts.
-  const session = await getAdminSession();
-  if (session?.role === "author") {
-    const authorId = Number(session.id);
-    if (Number.isFinite(authorId) && p.authorId !== authorId) {
-      redirect("/admin/posts");
-    }
-  }
+  if (!(await mayEditPosts(session, [p.id]))) redirect("/admin/posts");
 
   // WordPress-imported posts have a placeholder TipTap doc and the real body
   // in contentHtml. Detect that case and feed the HTML string to the editor
@@ -122,6 +118,8 @@ export default async function EditPost({
 
   async function save(data: PostFormData) {
     "use server";
+    const s = await requireAdmin("/admin/posts");
+    if (!(await mayEditPosts(s, [data.id]))) redirect("/admin/posts");
     const categoryId = data.suggestedCategorySlug
       ? await resolveCategoryId(data.suggestedCategorySlug)
       : undefined;
@@ -187,6 +185,8 @@ export default async function EditPost({
 
   async function queueSocialDrafts() {
     "use server";
+    const s = await requireAdmin("/admin/posts");
+    if (!(await mayEditPosts(s, [p.id]))) redirect("/admin/posts");
     const ids = await createDraftSocialPosts(p.id);
     // If the operator has flipped auto-publish ON, treat the manual Queue
     // Drafts click as "go live now" — saves a second trip to /admin/social.

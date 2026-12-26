@@ -108,6 +108,7 @@ export async function reflectOnLead(input: {
       options: {
         env: buildClaudeEnv(token),
         maxTurns: 1,
+        tools: [],
         allowedTools: [],
         disallowedTools: ["Bash", "Read", "Write", "Edit", "Glob", "Grep", "WebSearch", "WebFetch"],
       },

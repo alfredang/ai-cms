@@ -8,13 +8,16 @@ import {
 } from "@/lib/chatbot-settings";
 import { isCredentialSet } from "@/lib/secrets";
 import { SavedToast } from "@/app/admin/_components/SavedToast";
+import { requireAdmin } from "@/lib/admin-role";
 
 export default async function ChatbotSettingsPage() {
+  await requireAdmin("/admin/settings/chatbot");
   const current = await getChatbotSettings();
   const claudeReady = await isCredentialSet("anthropic_auth_token");
 
   async function save(formData: FormData) {
     "use server";
+    await requireAdmin("/admin/settings/chatbot");
     const systemPrompt = String(formData.get("systemPrompt") ?? "");
     const questions = formData.getAll("faq_question").map((v) => String(v));
     const answers = formData.getAll("faq_answer").map((v) => String(v));
@@ -31,6 +34,7 @@ export default async function ChatbotSettingsPage() {
 
   async function resetPrompt() {
     "use server";
+    await requireAdmin("/admin/settings/chatbot");
     await saveChatbotSettings({ systemPrompt: DEFAULT_SYSTEM_PROMPT, faq: current.faq });
     revalidatePath("/admin/settings/chatbot");
     redirect("/admin/settings/chatbot?saved=1");

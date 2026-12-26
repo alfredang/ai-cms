@@ -1,8 +1,5 @@
 import { timingSafeEqual } from "node:crypto";
-import bcrypt from "bcryptjs";
-import { eq } from "drizzle-orm";
-import { db } from "@/db";
-import { users } from "@/db/schema";
+import { checkPasswordLogin } from "@/lib/password-login";
 
 /**
  * Auth guard for /api/admin/sync/* endpoints.
@@ -17,7 +14,7 @@ import { users } from "@/db/schema";
 export async function syncAuthorized(req: Request): Promise<boolean> {
   const header = req.headers.get("authorization") ?? "";
   if (/^Bearer\s+/i.test(header)) return checkBearer(header);
-  if (/^Basic\s+/i.test(header)) return await checkBasic(header);
+  if (/^Basic\s+/i.test(header)) return await checkBasic(header, req.headers);
   return false;
 }
 
@@ -32,7 +29,7 @@ function checkBearer(header: string): boolean {
   return timingSafeEqual(a, b);
 }
 
-async function checkBasic(header: string): Promise<boolean> {
+async function checkBasic(header: string, headers: Headers): Promise<boolean> {
   const match = /^Basic\s+(.+)$/i.exec(header);
   if (!match) return false;
   let decoded: string;
@@ -47,15 +44,6 @@ async function checkBasic(header: string): Promise<boolean> {
   const password = decoded.slice(idx + 1);
   if (!email || !password) return false;
 
-  const [user] = await db
-    .select()
-    .from(users)
-    .where(eq(users.email, email))
-    .limit(1);
-  if (!user || user.role !== "admin") return false;
-  try {
-    return await bcrypt.compare(password, user.passwordHash);
-  } catch {
-    return false;
-  }
+  const login = await checkPasswordLogin(email, password, headers);
+  return login.ok && login.user.role === "admin";
 }

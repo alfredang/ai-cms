@@ -1,5 +1,7 @@
 import { getCredential, getCredentialSource, type CredentialKey } from "@/lib/secrets";
+import { maskPreview } from "@/lib/credential-preview";
 import { CredentialsForm } from "@/components/admin/CredentialsForm";
+import { requireAdmin } from "@/lib/admin-role";
 
 const KEYS: CredentialKey[] = [
   "anthropic_auth_token",
@@ -27,22 +29,8 @@ const KEYS: CredentialKey[] = [
   "facebook_page_id",
 ];
 
-/**
- * Build a non-sensitive preview of a saved credential — first 4 + last 4 chars
- * with middle masked. Returns "••••" if the value is too short to safely show.
- */
-function maskPreview(value: string | null, key: CredentialKey): string {
-  if (!value) return "";
-  // Email addresses are not secrets — show the local-part fully so admins can
-  // tell which Gmail account is configured at a glance.
-  if (key === "gmail_user" || key === "r2_bucket" || key === "r2_public_url" || key === "r2_endpoint" || key === "r2_account_id" || key === "turnstile_site_key" || key === "n8n_api_url" || key === "linkedin_client_id" || key === "linkedin_author_urn" || key === "facebook_page_id") return value;
-  if (value.length <= 8) return "•".repeat(value.length);
-  const head = value.slice(0, 4);
-  const tail = value.slice(-4);
-  return `${head}••••••${tail}`;
-}
-
 export default async function CredentialsPage() {
+  await requireAdmin("/admin/settings/credentials");
   const entries = await Promise.all(
     KEYS.map(async (k) => {
       const [source, value] = await Promise.all([

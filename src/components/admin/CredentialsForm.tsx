@@ -233,12 +233,6 @@ export function CredentialsForm({ status, sources, previews }: Props) {
   const [values, setValues] = useState<Record<Key, string>>(
     Object.fromEntries(Object.keys(FIELDS).map((k) => [k, ""])) as Record<Key, string>,
   );
-  const [revealed, setRevealed] = useState<Record<Key, string | null>>(
-    Object.fromEntries(Object.keys(FIELDS).map((k) => [k, null])) as Record<Key, string | null>,
-  );
-  const [revealing, setRevealing] = useState<Record<Key, boolean>>(
-    Object.fromEntries(Object.keys(FIELDS).map((k) => [k, false])) as Record<Key, boolean>,
-  );
   const [msg, setMsg] = useState<string | null>(null);
   const [pending, startTransition] = useTransition();
   const [migrating, setMigrating] = useState(false);
@@ -293,25 +287,6 @@ export function CredentialsForm({ status, sources, previews }: Props) {
         setMsg(`Error: ${await res.text()}`);
       }
     });
-  }
-
-  async function toggleReveal(k: Key) {
-    if (revealed[k] !== null) {
-      setRevealed((r) => ({ ...r, [k]: null }));
-      return;
-    }
-    setRevealing((r) => ({ ...r, [k]: true }));
-    try {
-      const res = await fetch(`/api/credentials?key=${k}`);
-      if (!res.ok) {
-        setMsg(`Reveal failed: ${await res.text()}`);
-        return;
-      }
-      const json = (await res.json()) as { value: string | null };
-      setRevealed((r) => ({ ...r, [k]: json.value ?? "" }));
-    } finally {
-      setRevealing((r) => ({ ...r, [k]: false }));
-    }
   }
 
   async function clearKey(key: Key) {
@@ -400,10 +375,6 @@ export function CredentialsForm({ status, sources, previews }: Props) {
               const isSet = status[k];
               const source: Source = sources?.[k] ?? (isSet ? "db" : "none");
               const pill = SOURCE_PILL[source];
-              const reveal = revealed[k];
-              const isRevealed = reveal !== null;
-              const displayValue = values[k] !== "" ? values[k] : reveal ?? "";
-              const inputType = !isRevealed ? "password" : f.type === "email" ? "email" : "text";
               return (
                 <div key={k} className="space-y-2">
                   <div className="flex items-center justify-between gap-3">
@@ -417,44 +388,15 @@ export function CredentialsForm({ status, sources, previews }: Props) {
                   </div>
                   <div className="relative">
                     <input
-                      type={inputType}
-                      value={displayValue}
+                      type={f.type === "email" ? "email" : "password"}
+                      value={values[k]}
                       onChange={(e) => setValues((v) => ({ ...v, [k]: e.target.value }))}
                       placeholder={isSet ? previews?.[k] || "•••••••• (unchanged)" : f.placeholder}
                       autoComplete="off"
                       spellCheck={false}
-                      className="w-full px-4 py-3 pr-24 bg-white/3 border border-white/10 rounded-lg focus:outline-none focus:border-(--color-cyan) focus:ring-2 focus:ring-(--color-cyan)/20 transition font-mono text-sm"
+                      className="w-full px-4 py-3 pr-12 bg-white/3 border border-white/10 rounded-lg focus:outline-none focus:border-(--color-cyan) focus:ring-2 focus:ring-(--color-cyan)/20 transition font-mono text-sm"
                     />
                     <div className="absolute inset-y-0 right-2 flex items-center gap-1">
-                      {isSet && (
-                        <button
-                          type="button"
-                          onClick={() => toggleReveal(k)}
-                          disabled={revealing[k]}
-                          aria-label={isRevealed ? "Hide" : "Show"}
-                          title={isRevealed ? "Hide" : "Show saved value"}
-                          className="px-1.5 py-1 text-white/60 hover:text-white hover:bg-white/10 rounded transition disabled:opacity-50"
-                        >
-                          {revealing[k] ? (
-                            <svg className="w-4 h-4 animate-spin" viewBox="0 0 24 24" fill="none">
-                              <circle cx="12" cy="12" r="9" stroke="currentColor" strokeWidth="2" opacity="0.3" />
-                              <path d="M21 12a9 9 0 0 1-9 9" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-                            </svg>
-                          ) : isRevealed ? (
-                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                              <path d="M9.88 9.88a3 3 0 1 0 4.24 4.24" />
-                              <path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68" />
-                              <path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61" />
-                              <line x1="2" y1="2" x2="22" y2="22" />
-                            </svg>
-                          ) : (
-                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                              <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z" />
-                              <circle cx="12" cy="12" r="3" />
-                            </svg>
-                          )}
-                        </button>
-                      )}
                       {isSet && (
                         <button
                           type="button"

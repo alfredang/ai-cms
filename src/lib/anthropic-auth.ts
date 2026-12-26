@@ -6,15 +6,36 @@
  * when `~/.claude/.credentials.json` isn't available. Standard API keys
  * use `ANTHROPIC_API_KEY`.
  *
- * We strip the other auth env vars so a stale value leaked in from
- * `process.env` doesn't shadow the token we actually want to use.
+ * The subprocess gets only what it needs to run (paths, locale, proxy), never
+ * the app's own secrets such as the database URL or signing keys.
  */
+const PASS_THROUGH = [
+  "PATH",
+  "HOME",
+  "USER",
+  "SHELL",
+  "LANG",
+  "LC_ALL",
+  "TZ",
+  "TMPDIR",
+  "NODE_ENV",
+  "HTTP_PROXY",
+  "HTTPS_PROXY",
+  "NO_PROXY",
+  "http_proxy",
+  "https_proxy",
+  "no_proxy",
+  "NODE_EXTRA_CA_CERTS",
+  "SSL_CERT_FILE",
+  "CLAUDE_CONFIG_DIR",
+];
+
 export function buildClaudeEnv(token: string): Record<string, string | undefined> {
   const trimmed = token.trim();
-  const env: Record<string, string | undefined> = { ...process.env };
-  delete env.ANTHROPIC_API_KEY;
-  delete env.ANTHROPIC_AUTH_TOKEN;
-  delete env.CLAUDE_CODE_OAUTH_TOKEN;
+  const env: Record<string, string | undefined> = {};
+  for (const name of PASS_THROUGH) {
+    if (process.env[name] !== undefined) env[name] = process.env[name];
+  }
   if (trimmed.startsWith("sk-ant-oat")) {
     env.CLAUDE_CODE_OAUTH_TOKEN = trimmed;
   } else {

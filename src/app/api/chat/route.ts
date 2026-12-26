@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { z } from "zod";
 import { query } from "@anthropic-ai/claude-agent-sdk";
 import { getCredential } from "@/lib/secrets";
 import {
@@ -25,20 +26,44 @@ import { leads } from "@/db/schema";
 import { computeLeadScore } from "@/lib/lead-score";
 import { sendLeadEmail } from "@/lib/email";
 import { getNemoLessons, reflectOnLead } from "@/lib/nemo-reflect";
+import { clientIp } from "@/lib/client-ip";
+import { allow } from "@/lib/rate-limit";
 
 export const maxDuration = 120;
 
-type Msg = { role: "user" | "model"; content: string };
+const MINUTE = 60 * 1000;
+const HOUR = 60 * MINUTE;
+const MAX_HISTORY = 60;
+const MAX_TURN_CHARS = 4000;
+
+const bodySchema = z.object({
+  message: z.string().trim().min(1).max(2000),
+  history: z
+    .array(z.object({ role: z.enum(["user", "model"]), content: z.string() }))
+    .max(1000)
+    .optional(),
+});
+
+const BUSY_REPLY =
+  "I'm getting a lot of questions right now. Please try again in a little while, or email **sales@tertiarycourses.com.sg** and our team will help.";
 
 export async function POST(req: Request) {
   try {
-    const { message, history = [] } = (await req.json()) as {
-      message: string;
-      history?: Msg[];
-    };
-    if (!message?.trim()) {
-      return NextResponse.json({ error: "Message required" }, { status: 400 });
+    const ip = clientIp(req.headers);
+    if (!allow(`chat:m:${ip}`, 20, MINUTE) || !allow(`chat:h:${ip}`, 100, HOUR)) {
+      return NextResponse.json({ response: BUSY_REPLY }, { status: 429 });
     }
+    const parsed = bodySchema.safeParse(await req.json().catch(() => null));
+    if (!parsed.success) {
+      return NextResponse.json(
+        { error: "Please send a message of up to 2000 characters." },
+        { status: 400 },
+      );
+    }
+    const { message } = parsed.data;
+    const history = (parsed.data.history ?? [])
+      .slice(-MAX_HISTORY)
+      .map((m) => ({ role: m.role, content: m.content.slice(0, MAX_TURN_CHARS) }));
 
     // ── Fast path 1: greeting → instant canned reply, no SDK spawn.
     const brand = await getSiteBrand();
@@ -70,6 +95,9 @@ export async function POST(req: Request) {
       }
       // All required fields collected — persist + notify and confirm.
       if (captureState.name && captureState.email) {
+        if (!allow(`chat:lead:${ip}`, 5, HOUR)) {
+          return NextResponse.json({ response: BUSY_REPLY }, { status: 429 });
+        }
         const fullHistory = [...history, { role: "user" as const, content: message }];
         const summary = buildLeadMessageFromHistory(fullHistory);
         // The qualifying-details turn is the most informative single answer;
@@ -145,6 +173,11 @@ export async function POST(req: Request) {
       );
     }
 
+    // Ceiling for the whole site: visitors share one subscription.
+    if (!allow("chat:model", 300, HOUR)) {
+      return NextResponse.json({ response: BUSY_REPLY });
+    }
+
     const [lessons, cmsSnippet] = await Promise.all([
       getNemoLessons().then((rows) => rows.map((l) => l.lesson)),
       getCmsKnowledgeSnippet(),
@@ -174,6 +207,7 @@ export async function POST(req: Request) {
           model: "haiku",
           fallbackModel: "sonnet",
           maxTurns: 1,
+          tools: [],
           allowedTools: [],
           disallowedTools: ["Bash", "Read", "Write", "Edit", "Glob", "Grep", "WebSearch", "WebFetch"],
         },
@@ -219,7 +253,6 @@ export async function POST(req: Request) {
     });
   } catch (err) {
     console.error("[chat] error", err);
-    const message = err instanceof Error ? err.message : "Chat failed";
-    return NextResponse.json({ error: message }, { status: 500 });
+    return NextResponse.json({ error: "Chat failed" }, { status: 500 });
   }
 }
