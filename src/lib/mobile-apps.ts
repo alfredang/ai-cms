@@ -657,7 +657,7 @@ export const MOBILE_APPS: MobileApp[] = [
     accent: "purple",
     ios: "https://apps.apple.com/us/app/diamond-sutra-%E9%87%91%E5%88%9A%E7%BB%8F/id6784362803",
     android: "https://play.google.com/store/apps/details?id=com.tertiaryinfotech.jingangjinapp",
-    github: "https://github.com/alfredang/jinganjinapp",
+    github: "https://github.com/alfredang/jingangjinapp",
   },
   {
     id: "weather",
@@ -782,6 +782,54 @@ export const MOBILE_APPS: MobileApp[] = [
     github: "https://github.com/alfredang/tertiarycoursesapp",
   },
   {
+    id: "tc-lms-my",
+    name: "TC LMS MY - Tertiary Courses",
+    tagline: "Classes and attendance in Malaysia",
+    category: "Education · Training",
+    blurb:
+      "The learner and trainer app for Tertiary Courses Malaysia — join classes, check in for attendance, open course materials and keep your certificates on your phone.",
+    about: [
+      "TC LMS MY is the app for learners and trainers of Tertiary Courses Malaysia (www.tertiarycourses.com.my). Sign in with a one-time email code or your website password to see current, upcoming and past classes with their dates, times, and venue or online class link.",
+      "Learners check in to each session, complete the course feedback survey, and view their certificates, registrations and payment status. Trainers see the classes they teach beside the ones they attend, take attendance and show a check-in QR code. Anyone can browse short courses with durations and fees, and enquire on WhatsApp.",
+    ],
+    highlights: [
+      "One-tap joining for live online classes",
+      "Digital attendance with QR code check-in",
+      "Reminders three days before, the evening before and on the day",
+      "Slides, learner guides and labs inside the app",
+      "Certificates, registrations and payment status",
+    ],
+    platform: "iPhone & Android",
+    tech: "SwiftUI · Jetpack Compose",
+    accent: "amber",
+    ios: "https://apps.apple.com/app/id6830591957",
+    android: "https://play.google.com/store/apps/details?id=sg.com.tertiarycourses.tertiarycoursesmyapp",
+  },
+  {
+    id: "tc-lms-gh",
+    name: "TC LMS GH - Tertiary Courses",
+    tagline: "Classes and attendance in Ghana",
+    category: "Education · Training",
+    blurb:
+      "The learner and trainer app for Tertiary Courses Ghana — join classes, check in for attendance, open course materials and keep your certificates on your phone.",
+    about: [
+      "TC LMS GH is the app for learners and trainers of Tertiary Courses Ghana (www.tertiarycourses.com.gh). Sign in with a one-time email code or your website password to see current, upcoming and past classes with their dates, times, and venue or online class link.",
+      "Learners check in to each session, complete the course feedback survey, and view their certificates, registrations and payment status. Trainers see the classes they teach beside the ones they attend, take attendance and show a check-in QR code. Anyone can browse short courses with durations and fees, and enquire on WhatsApp.",
+    ],
+    highlights: [
+      "One-tap joining for live online classes",
+      "Digital attendance with QR code check-in",
+      "Reminders three days before, the evening before and on the day",
+      "Slides, learner guides and labs inside the app",
+      "Certificates, registrations and payment status",
+    ],
+    platform: "iPhone & Android",
+    tech: "SwiftUI · Jetpack Compose",
+    accent: "green",
+    ios: "https://apps.apple.com/app/id6830591693",
+    android: "https://play.google.com/store/apps/details?id=sg.com.tertiarycourses.tertiarycoursesghapp",
+  },
+  {
     id: "sgtutors",
     name: "Tertiary SGTutors",
     tagline: "Find a verified home tutor in Singapore",
@@ -858,6 +906,31 @@ export const MOBILE_APPS: MobileApp[] = [
     github: "https://github.com/alfredang/lahlahscan",
   },
   {
+    id: "lahlah-voice",
+    name: "LahLah Voice",
+    tagline: "Dictation that writes what you meant",
+    category: "Productivity",
+    blurb:
+      "Speak naturally in any app and get finished text — LahLah Voice drops the ums and false starts, follows your spoken corrections and turns spoken lists into numbered ones.",
+    about: [
+      "Most dictation types every um, restart and change of mind. LahLah Voice works out what you meant: say “let’s meet Tuesday, no wait, Wednesday” and you get “Let’s meet Wednesday.” Its keyboard works in messaging apps, email, notes and any other app with a text field.",
+      "There is no account, no advertising and no LahLah Voice server. On supported phones it uses the phone’s own AI — Apple Intelligence on iPhone, Gemini Nano on Android — to tidy your words and adjust the tone. Other phones use built-in rules. A personal dictionary keeps names and jargon spelled your way.",
+    ],
+    highlights: [
+      "Voice keyboard for any app with a text field",
+      "Removes fillers, stutters and false starts",
+      "Follows corrections such as “no wait” and “scratch that”",
+      "Tone options, from casual to polished",
+      "No account, ads or LahLah Voice server",
+    ],
+    platform: "iPhone & Android",
+    tech: "SwiftUI · Apple Intelligence · Gemini Nano",
+    accent: "purple",
+    ios: "https://apps.apple.com/app/id6831292594",
+    android: "https://play.google.com/store/apps/details?id=sg.com.tertiarycourses.lahlahvoice",
+    github: "https://github.com/alfredang/lahlahvoiceapp",
+  },
+  {
     id: "tia-lms",
     name: "TIA TMS",
     tagline: "Courseware and classes on the go",
@@ -880,6 +953,30 @@ export const MOBILE_APPS: MobileApp[] = [
     accent: "blue",
     android: "https://play.google.com/store/apps/details?id=com.tertiaryinfotech.ailmstms",
     github: "https://github.com/alfredang/ailmstms_android",
+  },
+  {
+    id: "tia-pei-lms",
+    name: "TIA LMS",
+    tagline: "Classes and progress for academy students",
+    category: "Education · Training",
+    blurb:
+      "The app for enrolled students and teachers of Tertiary Infotech Academy’s private education programmes — this week’s sessions, module progress, courseware and certificates.",
+    about: [
+      "TIA LMS opens on this week’s class sessions. Follow each class module by module, with the sessions held, your attendance and your assessment results, and join a live online class with one tap.",
+      "Sign in with a 6-digit code sent to your academy email, so there is no password to remember. Students read courseware and notices, see every session in one calendar and open the certificates they have earned. Teachers can switch between their teacher and student views.",
+    ],
+    highlights: [
+      "This week’s sessions as soon as you open the app",
+      "Attendance and results, module by module",
+      "Full class timetable in Singapore time",
+      "Courseware, notices and certificates in one place",
+      "Teacher and student views",
+    ],
+    platform: "Android",
+    tech: "Kotlin · Jetpack Compose",
+    accent: "green",
+    android: "https://play.google.com/store/apps/details?id=com.tertiaryinfotech.tiapeiapp",
+    github: "https://github.com/alfredang/tiapeiapp_android",
   },
   {
     id: "aiexams",
@@ -905,6 +1002,7 @@ export const MOBILE_APPS: MobileApp[] = [
     accent: "amber",
     ios: "https://apps.apple.com/app/id6781995308",
     android: "https://play.google.com/store/apps/details?id=sg.com.tertiarycourses.aiexams",
+    github: "https://github.com/alfredang/aiexamapp",
   },
   {
     id: "sketchbook-studio",
@@ -978,7 +1076,7 @@ export const MOBILE_APPS: MobileApp[] = [
     tech: "Kotlin · Jetpack Compose",
     accent: "cyan",
     android: "https://play.google.com/store/apps/details?id=com.tertiaryinfotech.fractalexplorerapp",
-    github: "https://github.com/alfredang/lahlahelementsapp",
+    github: "https://github.com/alfredang/lahlahelementsapp_android",
   },
 ];
 

@@ -200,4 +200,27 @@ export const APP_SCREENSHOTS: Record<string, string[]> = {
     "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/a6/62/e2/a662e2b4-01bc-0a47-d78f-64aa9c7e1deb/03-brushes.png/600x1300bb.webp",
     "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/47/c5/97/47c5977c-21a9-47bb-0ac0-544128f8d584/01-gallery.png/600x1300bb.webp",
   ],
+  "tc-lms-my": [
+    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/a8/ba/41/a8ba41c7-af89-72dc-909c-5b2465e0aaa2/01-classes.png/600x1300bb.webp",
+    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/0c/e1/f2/0ce1f2c9-cd29-5347-579d-18fe55b4c216/02-browse.png/600x1300bb.webp",
+    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/9b/fe/95/9bfe9512-4471-d61a-61f8-0daee5e05120/03-class-detail.png/600x1300bb.webp",
+    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/5c/cc/2a/5ccc2a27-a800-29dc-3f73-9beb339e3430/04-feedback.png/600x1300bb.webp",
+    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/73/01/66/730166a7-8e29-03ba-3650-30096ce2c3a8/05-calendar.png/600x1300bb.webp",
+    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/66/0c/f1/660cf103-1eaf-dcc7-d060-386162a3a8e4/06-certificates.png/600x1300bb.webp",
+  ],
+  "tc-lms-gh": [
+    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/25/7a/7d/257a7da2-491f-76e4-c3d3-a474ddbc305d/01-classes.png/600x1300bb.webp",
+    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/66/dc/52/66dc527a-f381-8d39-11f1-55ff1b15a2b8/02-browse.png/600x1300bb.webp",
+    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/5d/c4/2f/5dc42fef-e6dc-099d-c276-59307a19e618/03-class-detail.png/600x1300bb.webp",
+    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/ec/3d/60/ec3d60d4-418f-ae78-416b-8ef7c6db406a/04-feedback.png/600x1300bb.webp",
+    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/d5/60/3c/d5603ca8-fc9a-3953-5aef-61e0535c6c93/05-calendar.png/600x1300bb.webp",
+    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/ed/7b/ec/ed7bec45-0b06-57c2-d076-83c602809c60/06-certificates.png/600x1300bb.webp",
+  ],
+  "lahlah-voice": [
+    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/58/1f/1d/581f1dd4-aa39-41f4-e8e5-9e95bc494f36/1-home.png/600x1300bb.webp",
+    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/28/e1/7e/28e17e7d-c8b6-adb7-1223-7292b6e45258/2-setup.png/600x1300bb.webp",
+    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/96/91/ef/9691ef38-c3ba-254c-32b9-809b2ffb3b35/3-notes.png/600x1300bb.webp",
+    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/98/67/e0/9867e042-74b6-e4ae-7762-9b2e2f224e7b/4-personalize.png/600x1300bb.webp",
+    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/c6/e9/bc/c6e9bc9a-a776-e72e-039c-fcc7ce88e073/5-about.png/600x1300bb.webp",
+  ],
 };
