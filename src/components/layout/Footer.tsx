@@ -60,12 +60,12 @@ const AI_SERVICE_LINKS = SERVICES.filter((s) => s.category === "ai-service");
 const NAVIGATE_LINKS: { label: string; href: string; external?: boolean }[] = [
   { label: "Tertiary Courses", href: "https://www.tertiarycourses.com.sg/", external: true },
   { label: "Tertiary Exams", href: "https://exams.tertiaryinfotech.com/", external: true },
-  { label: "Tertiary HRMS", href: "https://hrms.tertiaryinfotech.com/", external: true },
+  { label: "TIA HRMS", href: "https://hrms.tertiaryinfotech.com/", external: true },
   { label: "Tertiary LMS/TMS", href: "https://lms-tms.tertiaryinfotech.com/", external: true },
   { label: "Tertiary Workplace Learning", href: "https://workplacelearning.tertiaryinfotech.com/", external: true },
   { label: "Digital Human", href: "https://www.tertiarytraining.com/", external: true },
   { label: "Tertiary Kids", href: "https://ai4kids.tertiarycourses.com.sg/", external: true },
-  { label: "Tertiary Tapcard", href: "https://tapcard.tertiaryinfotech.com/", external: true },
+  { label: "LahLah Card", href: "https://lahlahcard.tertiaryinfotech.com/", external: true },
   { label: "Tertiary IoT", href: "https://iot.tertiaryinfotech.com/", external: true },
   { label: "SSG API", href: "https://ssgapi.tertiaryinfotech.com/", external: true },
 ];

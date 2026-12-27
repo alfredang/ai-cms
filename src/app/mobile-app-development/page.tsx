@@ -19,7 +19,7 @@ import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { MobileAppLeadForm } from "@/components/sections/MobileAppLeadForm";
 import { MobileAppCard } from "@/components/sections/MobileAppCard";
-import { ANDROID_LIVE_COUNT, IOS_LIVE_COUNT, MOBILE_APPS } from "@/lib/mobile-apps";
+import { ANDROID_LIVE_COUNT, IOS_LIVE_COUNT, MOBILE_APPS, appIcon } from "@/lib/mobile-apps";
 import { MobileAppCounts } from "@/components/sections/MobileAppCounts";
 import { RichText, stripMarkup } from "@/lib/rich-text";
 
@@ -179,7 +179,7 @@ const FAQ = [
   },
   {
     q: "Do you build the backend too?",
-    a: "Yes, when the app needs one. Apps like PotLuckHub run on a shared API that also serves the web and Android clients. Offline apps like Sudoku, Fractal and NotePad need no server at all — we'll tell you which camp your app is in.",
+    a: "Yes, when the app needs one. Apps like PotLuckHub run on a shared API that also serves the web and Android clients. Offline apps like Tertiary Sudoku, Fractal Wallpaper and LahLah Scan need no server at all — we'll tell you which camp your app is in.",
   },
   {
     q: "Will future updates ship automatically?",
@@ -191,7 +191,7 @@ const FAQ = [
   },
   {
     q: "What's a real example of what you ship?",
-    a: `We've published ${IOS_COUNT} apps on the App Store and ${ANDROID_COUNT} on Google Play — PotLuckHub (a home-cook marketplace), SG MRT (a Singapore MRT journey planner), RunTrack GPS, Tertiary Tapcard and Tertiary Sudoku, plus open-source builds like NotePad, Fractal and Hanyu Pinyin. They're all listed above with their store and GitHub links.`,
+    a: `We've published ${IOS_COUNT} apps on the App Store and ${ANDROID_COUNT} on Google Play — PotLuckHub (a home-cook marketplace), SGMRT (a Singapore MRT journey planner), LahLah Run, LahLah Card and Tertiary Sudoku, plus open-source builds like LahLah Note, LahLah Scan and Hanyu Pinyin. They're all listed above with their store and GitHub links.`,
   },
 ];
 
@@ -217,6 +217,8 @@ const appsLd = {
     item: {
       "@type": "SoftwareApplication",
       name: app.name,
+      ...(app.playName ? { alternateName: app.playName } : {}),
+      image: `${SITE_URL}${appIcon(app)}`,
       applicationCategory: app.category,
       operatingSystem: [app.ios && "iOS", app.android && "Android"].filter(Boolean).join(", "),
       description: app.blurb,

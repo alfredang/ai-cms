@@ -94,6 +94,7 @@ const nextConfig: NextConfig = {
       { source: "/_next/static/:path*", headers: noindex },
       { source: "/favicon.ico", headers: noindex },
       { source: "/icon-:size.png", headers: noindex },
+      { source: "/app-icons/:path*", headers: noindex },
       { source: "/opengraph-image", headers: noindex },
       { source: "/robots-apex.txt", headers: noindex },
     ];

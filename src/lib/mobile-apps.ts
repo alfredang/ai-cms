@@ -5,7 +5,10 @@
 export type MobileApp = {
   /** Stable key for React lists AND the /apps/[slug] route slug. */
   id: string;
+  /** Live store title: the App Store's, or Google Play's for Android-only apps. */
   name: string;
+  /** Google Play title, only when it is worded differently from `name`. */
+  playName?: string;
   /** Short App-Store-style subtitle. */
   tagline: string;
   /** Human category label, e.g. "Health & Fitness". */
@@ -56,13 +59,14 @@ export const MOBILE_APPS: MobileApp[] = [
   },
   {
     id: "sgmrt",
-    name: "SG MRT",
+    name: "SGMRT",
+    playName: "MRT Route Planner",
     tagline: "Singapore MRT journey planner",
     category: "Navigation · Transit",
     blurb:
       "Plan trips across Singapore's MRT network with shortest-route estimates, line-by-line station browsing, favourites, a bundled system map and optional live LTA context.",
     about: [
-      "SG MRT is a native iPhone app for planning trips across Singapore's MRT network. Choose your start and destination stations to calculate the shortest route, estimated travel time, station count and transfers, then follow the route step by step by MRT line.",
+      "SGMRT is a native iPhone app for planning trips across Singapore's MRT network. Choose your start and destination stations to calculate the shortest route, estimated travel time, station count and transfers, then follow the route step by step by MRT line.",
       "The app also includes a line browser with interchange stations marked, favourites for repeat journeys, a built-in Singapore MRT system map, GPS nearest-station support and optional live LTA DataMall context for service alerts and crowd density.",
     ],
     highlights: [
@@ -80,37 +84,38 @@ export const MOBILE_APPS: MobileApp[] = [
   },
   {
     id: "tapcard",
-    name: "Tertiary Tapcard",
+    name: "LahLah Card",
+    playName: "LahLah Card: Business Cards",
     tagline: "Scan paper cards into digital cards",
     category: "Business",
     blurb:
-      "Snap a paper business card and VisionKit OCR turns it into a shareable digital card with a QR code — your whole rolodex, on your phone.",
+      "Snap a paper business card and on-device OCR turns it into a shareable digital card with its own public link and QR code.",
     about: [
-      "Tertiary Tapcard turns the stack of paper business cards in your drawer into a searchable digital rolodex. Photograph a card and on-device VisionKit OCR reads the name, company, phone and email, then builds a clean digital card you can share with a tap or a QR code.",
-      "Everything runs natively on the device, so your contacts stay private. It is built for anyone who collects cards at events and never wants to lose a contact again.",
+      "LahLah Card turns the paper business cards you collect into shareable digital cards, and gives you one of your own. Photograph a card and on-device OCR reads the name, title, company, phone, email and social links, ready for you to review.",
+      "Tap once to publish a polished digital business card with its own link and QR code. It is built for anyone who collects cards at events and never wants to lose a contact again.",
     ],
     highlights: [
-      "Scan paper cards with on-device VisionKit OCR",
-      "Auto-extract name, company, phone and email",
-      "Share your own digital card via QR code",
-      "Private — contact data stays on your device",
+      "Scan paper cards with on-device OCR",
+      "Auto-extract name, title, company, phone and email",
+      "Review and edit every field before you publish",
+      "Share your own digital card by link or QR code",
     ],
     platform: "iPhone & Android",
     tech: "SwiftUI · VisionKit OCR",
     accent: "cyan",
     ios: "https://apps.apple.com/app/id6780261599",
     android: "https://play.google.com/store/apps/details?id=com.tertiaryinfotech.tapcardapp",
-    github: "https://github.com/alfredang/tapcardapp",
+    github: "https://github.com/alfredang/lahlahcardapp",
   },
   {
     id: "runtrack",
-    name: "RunTrack GPS",
+    name: "LahLah Run",
     tagline: "GPS run tracker with voice",
     category: "Health & Fitness",
     blurb:
       "Track runs by GPS with real-time route mapping, live distance and pace, and spoken voice feedback that keeps working with the screen locked.",
     about: [
-      "RunTrack GPS is a no-nonsense running companion. Start a run and it maps your route in real time, tracks distance, pace and duration, and reads your stats aloud so you can keep your eyes on the road and your phone in your pocket.",
+      "LahLah Run is a no-nonsense running companion. Start a run and it maps your route in real time, tracks distance, pace and duration, and reads your stats aloud so you can keep your eyes on the road and your phone in your pocket.",
       "Built with CoreLocation and on-device speech, the voice feedback keeps working even when the screen is locked — so your run is tracked accurately from the first step to the last.",
     ],
     highlights: [
@@ -124,7 +129,7 @@ export const MOBILE_APPS: MobileApp[] = [
     accent: "green",
     ios: "https://apps.apple.com/app/id6779956150",
     android: "https://play.google.com/store/apps/details?id=com.tertiaryinfotech.runtrackgpsapp",
-    github: "https://github.com/alfredang/runningapp",
+    github: "https://github.com/alfredang/lahlahrun",
   },
   {
     id: "sudoku",
@@ -152,13 +157,14 @@ export const MOBILE_APPS: MobileApp[] = [
   },
   {
     id: "notepad",
-    name: "Tertiary NotePad",
+    name: "LahLah Note",
+    playName: "LahLah Note: Handwriting Notes",
     tagline: "Apple Pencil notes for iPad",
     category: "Productivity",
     blurb:
       "A GoodNotes-style iPadOS note-taker — handwriting, drawing, shapes and flowcharts on A4 pages with nested notebooks, autosave and PDF/PNG/JPG export.",
     about: [
-      "Tertiary NotePad is a GoodNotes-style note-taking app built for Apple Pencil on iPad. Write and draw naturally on A4 pages, add shapes and flowcharts, and organise everything into nested notebooks that autosave as you work.",
+      "LahLah Note is a GoodNotes-style note-taking app built for Apple Pencil on iPad. Write and draw naturally on A4 pages, add shapes and flowcharts, and organise everything into nested notebooks that autosave as you work.",
       "Built with PencilKit and SwiftData, it is fast and fluid, and exports any page to PDF, PNG or JPG when you need to share. It also opens on iPhone and Mac via Mac Catalyst for quick viewing.",
     ],
     highlights: [
@@ -172,17 +178,17 @@ export const MOBILE_APPS: MobileApp[] = [
     accent: "blue",
     ios: "https://apps.apple.com/app/id6779909944",
     android: "https://play.google.com/store/apps/details?id=com.tertiaryinfotech.handwritingnotepadapp",
-    github: "https://github.com/alfredang/notepadapp",
+    github: "https://github.com/alfredang/lahlahnoteapp",
   },
   {
     id: "fractal",
-    name: "Tertiary Fractal",
+    name: "Fractal Wallpaper",
     tagline: "GPU-accelerated fractal art",
     category: "Graphics & Design",
     blurb:
       "Grow Mandelbrot, Julia, Burning Ship and Celtic fractals from a seed, recolour with eight palettes and save as wallpaper — GPU-accelerated and fully offline.",
     about: [
-      "Tertiary Fractal is a GPU-accelerated fractal art studio for iPhone and iPad. Grow Mandelbrot, Julia, Burning Ship, Tricorn, Phoenix and Celtic fractals from a seed, then recolour them with eight palettes to make your own infinite artwork.",
+      "Fractal Wallpaper is a GPU-accelerated fractal art studio for iPhone and iPad. Grow Mandelbrot, Julia, Burning Ship, Tricorn, Phoenix and Celtic fractals from a seed, then recolour them with eight palettes to make your own infinite artwork.",
       "Rendering runs on Metal for smooth, real-time exploration, and finished pieces save straight to your photo library as wallpaper. It is fully offline and collects no data.",
     ],
     highlights: [
@@ -191,12 +197,10 @@ export const MOBILE_APPS: MobileApp[] = [
       "Real-time GPU rendering with Metal",
       "Save artwork as wallpaper — fully offline",
     ],
-    platform: "iPhone, iPad & Android",
+    platform: "iPhone & iPad",
     tech: "SwiftUI · Metal",
     accent: "purple",
     ios: "https://apps.apple.com/app/id6780266278",
-    android: "https://play.google.com/store/apps/details?id=com.tertiaryinfotech.fractalexplorerapp",
-    github: "https://github.com/alfredang/fractalapp",
   },
   {
     id: "ai4kids",
@@ -296,13 +300,14 @@ export const MOBILE_APPS: MobileApp[] = [
   {
     id: "sgbus",
     name: "SG Bus Live",
+    playName: "Bus Arrival Times",
     tagline: "Live Singapore bus arrivals",
     category: "Navigation · Transit",
     blurb:
       "Live Singapore bus arrival timings for any stop — search by code, road or landmark and see the next three buses, minutes away and how full they are. Data from LTA DataMall.",
     about: [
       "SG Bus Live gives quick access to real-time Singapore bus arrival timings. Search any bus stop by code, road or landmark, then refresh to see live arrivals — for each service you can compare the next three buses at a glance, including how many minutes away they are and how crowded they are (Seats Available, Standing or Limited Standing).",
-      "Arrival data is sourced from Singapore's LTA DataMall, and no sign-in or account is required — just open the app and start checking your stops. A native SwiftUI app for iPhone.",
+      "Arrival data is sourced from Singapore's LTA DataMall, and no sign-in or account is required — just open the app and start checking your stops. Native apps for iPhone and Android.",
     ],
     highlights: [
       "Live bus arrivals for any Singapore bus stop",
@@ -310,10 +315,11 @@ export const MOBILE_APPS: MobileApp[] = [
       "Next three buses with arrival time and crowding",
       "No sign-in — data from LTA DataMall",
     ],
-    platform: "iPhone",
+    platform: "iPhone & Android",
     tech: "SwiftUI · LTA DataMall",
     accent: "green",
     ios: "https://apps.apple.com/app/id6782321279",
+    android: "https://play.google.com/store/apps/details?id=com.tertiaryinfotech.sgbusapp",
     github: "https://github.com/alfredang/sgbusapp",
   },
   {
@@ -362,17 +368,17 @@ export const MOBILE_APPS: MobileApp[] = [
     tech: "SwiftUI",
     accent: "blue",
     ios: "https://apps.apple.com/app/id6782540959",
-    github: "https://github.com/alfredang/yogaapp",
+    github: "https://github.com/alfredang/lahlahyogaapp",
   },
   {
     id: "passportphoto",
-    name: "Tertiary Passport Photo",
+    name: "LahLah Passport Photo",
     tagline: "Compliant passport photos in seconds",
     category: "Photo & Video",
     blurb:
       "Turn a selfie into a clean, compliant passport or visa photo — automatic background removal, face-aware cropping to official sizes, and a print-ready 300 DPI export. On-device and private.",
     about: [
-      "Tertiary Passport Photo creates a clean, compliant passport or visa photo in seconds, right on your iPhone. Take a selfie or pick one from your library and the app automatically removes the background and replaces it with clean white, filters out clutter behind you, detects your face and crops to the official size for your country, then exports a print-ready photo at 300 DPI.",
+      "LahLah Passport Photo creates a clean, compliant passport or visa photo in seconds, right on your iPhone. Take a selfie or pick one from your library and the app automatically removes the background and replaces it with clean white, filters out clutter behind you, detects your face and crops to the official size for your country, then exports a print-ready photo at 300 DPI.",
       "It supports official sizes for Singapore (default), the United States, United Kingdom, EU / Schengen, Australia, Canada, India, China, Japan and Malaysia. Everything happens on-device, so your photos stay private — no upload, no account.",
     ],
     highlights: [
@@ -386,7 +392,7 @@ export const MOBILE_APPS: MobileApp[] = [
     accent: "green",
     ios: "https://apps.apple.com/app/id6782430909",
     android: "https://play.google.com/store/apps/details?id=com.tertiaryinfotech.passportphotoapp",
-    github: "https://github.com/alfredang/passportphoto",
+    github: "https://github.com/alfredang/lahlahpassportphotoapp",
   },
   {
     id: "speedtyping",
@@ -463,6 +469,7 @@ export const MOBILE_APPS: MobileApp[] = [
   {
     id: "freefood",
     name: "FreeFood: Share Leftovers",
+    playName: "FreeFood",
     tagline: "Share & find free food nearby",
     category: "Food & Drink · Community",
     blurb:
@@ -487,6 +494,7 @@ export const MOBILE_APPS: MobileApp[] = [
   {
     id: "sgcarpark",
     name: "SG Carpark Live",
+    playName: "SG Carpark",
     tagline: "Live Singapore carpark availability",
     category: "Navigation · Travel",
     blurb:
@@ -534,13 +542,13 @@ export const MOBILE_APPS: MobileApp[] = [
   },
   {
     id: "hrms",
-    name: "Tertiary HRMS",
+    name: "TIA HRMS",
     tagline: "Your HR portal, in your pocket",
     category: "Business · HR",
     blurb:
-      "The native mobile companion to the Tertiary HRMS portal — check leave balances, request leave, view payslips, browse the team directory and track expenses, all from your phone.",
+      "The native mobile companion to the TIA HRMS portal — check leave balances, request leave, view payslips, browse the team directory and track expenses, all from your phone.",
     about: [
-      "Tertiary HRMS is the native mobile client for the Tertiary Infotech HR Management System, on both iPhone and Android. Sign in securely with email and password or OTP, then see your leave balances, expense claims and pending approvals at a glance on the dashboard.",
+      "TIA HRMS is the native mobile client for the Tertiary Infotech HR Management System, on both iPhone and Android. Sign in securely with email and password or OTP, then see your leave balances, expense claims and pending approvals at a glance on the dashboard.",
       "Request leave with automatic working-day calculation, open authenticated payslips in a built-in PDF viewer, browse the team directory with richer details for managers, and review holidays, events and approved leave by month — plus weekly timesheets and your full employee profile. Genuine native apps on each platform, talking to the same secure backend that powers the HRMS web portal.",
     ],
     highlights: [
@@ -552,32 +560,33 @@ export const MOBILE_APPS: MobileApp[] = [
     platform: "iPhone & Android",
     tech: "SwiftUI · Jetpack Compose · MVVM",
     accent: "blue",
-    ios: "https://apps.apple.com/sg/app/tertiary-hrms/id6759821144",
+    ios: "https://apps.apple.com/app/id6759821144",
     android: "https://play.google.com/store/apps/details?id=com.tertiaryinfotech.hrportal",
     github: "https://github.com/alfredang/hrmsapp",
   },
   {
     id: "markdown",
-    name: "Tertiary Markdown",
-    tagline: "Obsidian-compatible Markdown notes",
+    name: "LahLah Wiki",
+    tagline: "Your knowledge as linked pages",
     category: "Productivity",
     blurb:
-      "A native Markdown editor for iPhone, iPad and Mac — edit, split and preview notes stored as plain .md files in Obsidian-compatible vaults, fully offline with no proprietary lock-in.",
+      "A home for your knowledge on iPhone and iPad — keep each subject as a topic and read it as clean, linked pages with formulas, diagrams and animations, all stored as plain files you own.",
     about: [
-      "Tertiary Markdown is a native note-taking app that keeps your notes as plain .md files in local folders, compatible with Obsidian vaults — no proprietary format, no lock-in. Switch between Edit, Split and Preview modes with autosave, manage notes through a sidebar file tree, and render images, tables, checklists, code blocks and headings with a custom, dependency-free Markdown engine.",
-      "On Mac it opens into a VS Code-style workspace with an activity bar, explorer, editor and embedded tabbed terminals (powered by SwiftTerm), plus slash commands for inserting snippets and an extension marketplace including GitHub integration and an LLM-powered wiki. Built from a single SwiftUI codebase for macOS, iPad and iPhone, and fully offline on-device.",
+      "LahLah Wiki keeps each subject as a topic, splits it into subtopics and shows it as clean, linked pages. Pages can carry LaTeX formulas, diagrams, charts and interactive questions, and you can search titles, summaries and keywords or jump by tag.",
+      "Your wiki is plain files in a folder you control: topics are folders, pages are self-contained HTML, and Markdown notes open with a live preview. Nothing is locked into a proprietary format, there is no sign-in, and your library syncs through your own iCloud Drive if you turn it on.",
     ],
     highlights: [
-      "Edit, Split and Preview modes with autosave",
-      "Plain .md files in Obsidian-compatible vaults — no lock-in",
-      "Sidebar file tree, slash commands and interactive checkboxes",
-      "Mac workspace with embedded terminals; fully offline",
+      "Topics and numbered subtopics, organised as folders",
+      "LaTeX formulas, diagrams and charts, all offline",
+      "Wikilinks, search and tags across your library",
+      "Edit .md notes with live preview",
+      "No account, ads or tracking — your files stay yours",
     ],
-    platform: "iPhone, iPad & Mac",
-    tech: "SwiftUI · NSTextView · SwiftTerm",
+    platform: "iPhone & iPad",
+    tech: "SwiftUI · iCloud Drive",
     accent: "cyan",
-    ios: "https://apps.apple.com/us/app/tertiary-markdown/id6782659815",
-    github: "https://github.com/alfredang/markdownapp",
+    ios: "https://apps.apple.com/app/id6782659815",
+    github: "https://github.com/alfredang/lahlahwikiapp",
   },
   {
     id: "wifispeed",
@@ -652,13 +661,13 @@ export const MOBILE_APPS: MobileApp[] = [
   },
   {
     id: "weather",
-    name: "Tertiary Weather",
+    name: "LahLah Weather",
     tagline: "Current conditions, anywhere",
     category: "Weather",
     blurb:
       "A fast, clean native weather app for iPhone and iPad — search any city worldwide for live temperature, feels-like, humidity, wind and sky conditions, pinned on an interactive Apple Map.",
     about: [
-      "Tertiary Weather is a fast, clean way to check current conditions anywhere in the world. Search for any city, town or place and instantly see the temperature, apparent (\"feels like\") temperature, humidity, wind speed and a clear sky-condition summary with day- and night-aware icons — with the exact location pinned on an interactive Apple Map.",
+      "LahLah Weather is a fast, clean way to check current conditions anywhere in the world. Search for any city, town or place and instantly see the temperature, apparent (\"feels like\") temperature, humidity, wind speed and a clear sky-condition summary with day- and night-aware icons — with the exact location pinned on an interactive Apple Map.",
       "A genuine native SwiftUI app for iPhone and iPad, it pulls live data from the free Open-Meteo API over async/await URLSession, uses MapKit for the location view, and ships with full light/dark mode, Dynamic Type, VoiceOver support and a Weather / Feedback / About bottom navigation.",
     ],
     highlights: [
@@ -670,33 +679,34 @@ export const MOBILE_APPS: MobileApp[] = [
     platform: "iPhone, iPad & Android",
     tech: "SwiftUI · MapKit · Open-Meteo",
     accent: "blue",
-    ios: "https://apps.apple.com/us/app/tertiary-weather/id6785375222",
+    ios: "https://apps.apple.com/app/id6785375222",
     android: "https://play.google.com/store/apps/details?id=com.tertiaryinfotech.tertiaryweatherapp",
-    github: "https://github.com/alfredang/weatherapp",
+    github: "https://github.com/alfredang/lahlahweatherapp",
   },
   {
     id: "planner",
-    name: "Tertiary Planner",
-    tagline: "Talk to plan your day",
+    name: "LahLah OPC",
+    tagline: "AI agents and planner for one-person companies",
     category: "Productivity",
     blurb:
-      "A fast, private to-do and planner for iPhone with a chat-style assistant — type or speak your intent and Apple Intelligence drafts a clean to-do or appointment on-device. Nothing leaves your phone.",
+      "The app for a One Person Company — build a team of AI agents, hand out work on a Kanban board, and keep your to-dos and appointments in the same place.",
     about: [
-      "Tertiary Planner turns a sentence into a plan. Tell it what you need to do — by text or voice — and a chat-style assistant drafts a nicely worded to-do or appointment and saves it instantly. On supported devices it uses Apple Intelligence running entirely on-device to understand your intent; on others the same job is done by Apple's Natural Language and Speech frameworks, so nothing you type or say ever leaves your phone to any third party.",
-      "To-dos and appointments live together in one clean list with a built-in calendar that shows your day, checked-off items auto-archive (and can be restored or cleared anytime), and everything syncs through your own private iCloud database. A genuine native SwiftUI app built on SwiftData + CloudKit with full light and dark mode — no accounts, no tracking, no third-party AI.",
+      "LahLah OPC brings together you, a team of AI agents and the planner that keeps the work moving. Give each agent a role, instructions, tools and a manager, see the whole team on an org chart, then hand a task to the coordinator, which splits it across the team. Connect Claude, OpenAI, DeepSeek and other models with your own API key.",
+      "The planner turns a typed or spoken line such as “Lunch with Sam tomorrow at 1pm” into an appointment or to-do, with priorities, smart views, reminders and a calendar that shows Singapore public holidays. Planner entries are understood on your device.",
     ],
     highlights: [
-      "Chat-style assistant — type or speak, get a clean item",
-      "Apple Intelligence intent understanding, fully on-device",
-      "To-dos and appointments together with a built-in calendar",
-      "Private iCloud sync — no accounts, no tracking",
+      "Build a team of AI agents with roles, tools and an org chart",
+      "Hand out work through a coordinator or a Kanban board",
+      "Use your own API key for Claude, OpenAI, DeepSeek and more",
+      "Type or dictate to-dos and appointments",
+      "Calendar with reminders and Singapore public holidays",
     ],
     platform: "iPhone & Android",
     tech: "SwiftUI · Apple Intelligence · SwiftData + CloudKit",
     accent: "cyan",
-    ios: "https://apps.apple.com/app/tertiary-planner/id6785397240",
+    ios: "https://apps.apple.com/app/id6785397240",
     android: "https://play.google.com/store/apps/details?id=com.tertiaryinfotech.tertiaryplannerapp",
-    github: "https://github.com/alfredang/plannerapp",
+    github: "https://github.com/alfredang/lahlahopc",
   },
   {
     id: "sgevcharging",
@@ -747,26 +757,27 @@ export const MOBILE_APPS: MobileApp[] = [
   },
   {
     id: "tertiarycourses",
-    name: "Tertiary Courses",
-    tagline: "WSQ courses and grant estimates",
+    name: "TC SG LMS - Tertiary Courses",
+    playName: "TC LMS SG - Tertiary Courses",
+    tagline: "Classes, attendance and course materials",
     category: "Education · Training",
     blurb:
-      "The official companion app for Tertiary Courses Singapore — browse the WSQ-certified course catalogue with TGS codes, fees and funding badges, then estimate your SSG grant in seconds.",
+      "The learner and trainer app for Tertiary Courses Singapore — see your classes, check in for attendance, open course materials and view your certificates in one place.",
     about: [
-      "Tertiary Courses is the official companion app for Tertiary Courses Singapore, a leading SkillsFuture Singapore approved training provider. Browse WSQ-certified courses across programming, data analytics, cybersecurity and automation, each showing its TGS course code, duration, fees before and with GST, and learning outcomes — with WSQ, SFC, SFEC, PSEA and UTAP badges making funding eligibility clear at a glance.",
-      "A built-in grant calculator estimates your SSG subsidy in seconds: the 50% baseline for Singapore Citizens below 40, the 70% enhanced MCES rate for those 40 and above, 50% for Singapore PRs and 70% for SME employer-sponsored learners. GST is always computed on the original course fee, and entering your SkillsFuture Credit reveals the net fee payable. Enquiries reach the team by WhatsApp, phone or email straight from the app.",
+      "TC SG LMS is the app for learners and trainers of Tertiary Courses Singapore. Sign in with your website email to see current, upcoming and past classes, join live online classes in one tap, and open slides, learner guides, lesson plans and labs inside the app.",
+      "Learners check in to each session from their phone, complete the course feedback survey and view their certificates, registrations and payment status. Trainers see the classes they teach, take attendance and show a check-in QR code. Anyone can browse short courses with durations and fees, and enquire on WhatsApp.",
     ],
     highlights: [
-      "Browse the WSQ-certified catalogue with TGS codes and fees",
-      "WSQ, SFC, SFEC, PSEA and UTAP funding badges at a glance",
-      "Grant calculator covering baseline, MCES, PR and SME rates",
-      "Apply SkillsFuture Credit to see the net fee payable",
-      "Enquire by WhatsApp, phone or email from the app",
+      "Current, upcoming and past classes with one-tap joining",
+      "Digital attendance with QR code check-in",
+      "Slides, learner guides and labs inside the app",
+      "Class reminders and a monthly calendar",
+      "Certificates, registrations and payment status",
     ],
     platform: "iPhone & Android",
     tech: "SwiftUI · XcodeGen",
     accent: "purple",
-    ios: "https://apps.apple.com/app/tertiary-courses/id6787036413",
+    ios: "https://apps.apple.com/app/id6787036413",
     android: "https://play.google.com/store/apps/details?id=com.tertiaryinfotech.tertiarycoursesapp",
     github: "https://github.com/alfredang/tertiarycoursesapp",
   },
@@ -798,6 +809,7 @@ export const MOBILE_APPS: MobileApp[] = [
   {
     id: "localtourguides",
     name: "LocalTourGuides",
+    playName: "Local Tour Guides",
     tagline: "Explore like a local, with a local",
     category: "Travel · Marketplace",
     blurb:
@@ -822,13 +834,13 @@ export const MOBILE_APPS: MobileApp[] = [
   },
   {
     id: "scanner",
-    name: "Tertiary Scanner",
+    name: "LahLah Scan",
     tagline: "Scan, enhance, OCR & export",
     category: "Productivity · Utilities",
     blurb:
       "Turn paper documents into clean, searchable digital files with automatic edge detection, image enhancement, on-device OCR and multi-page PDF or JPG export — fully offline.",
     about: [
-      "Tertiary Scanner captures paper documents with automatic edge detection, perspective correction and multi-page scanning. Apply one-tap filters, rotate or refine each page, then recognise text and search your saved library by document name or content.",
+      "LahLah Scan captures paper documents with automatic edge detection, perspective correction and multi-page scanning. Apply one-tap filters, rotate or refine each page, then recognise text and search your saved library by document name or content.",
       "Export polished PDFs or JPGs directly from the app. Native SwiftUI and Jetpack Compose builds keep scanning, enhancement, OCR and document storage on the device, with no account, analytics or backend required.",
     ],
     highlights: [
@@ -841,27 +853,27 @@ export const MOBILE_APPS: MobileApp[] = [
     platform: "iPhone, iPad & Android",
     tech: "SwiftUI · Jetpack Compose · On-device OCR",
     accent: "purple",
-    ios: "https://apps.apple.com/us/app/tertiary-scanner/id6779988762",
+    ios: "https://apps.apple.com/app/id6779988762",
     android: "https://play.google.com/store/apps/details?id=sg.com.tertiarycourses.scanner",
-    github: "https://github.com/alfredang/scannerapp",
+    github: "https://github.com/alfredang/lahlahscan",
   },
   {
     id: "tia-lms",
-    name: "TIA LMS",
+    name: "TIA TMS",
     tagline: "Courseware and classes on the go",
     category: "Education · Training",
     blurb:
-      "The native Android companion for Tertiary Infotech Academy learners and trainers — securely open assigned course materials, check upcoming classes and receive optional reminders.",
+      "The Android app for Tertiary Infotech Academy learners and trainers — courseware, class schedules, attendance, assessments and feedback in one place.",
     about: [
-      "TIA LMS gives existing Tertiary Infotech Academy learners and trainers a focused mobile view of their training. Sign in with an email one-time code, see assigned courses and open the slides, learner guides and activities available to your account.",
-      "A Singapore-time class calendar keeps upcoming sessions easy to find, with optional reminders before class. Learner and trainer views are separated by role, sessions are stored securely on-device, and a clearly labelled demo lets prospective users explore without an account.",
+      "TIA TMS connects existing Tertiary Infotech Academy learners and trainers to their classes. Sign in with an email one-time code or password, open a class to see its dates, venue and sessions, and read slides, learner guides and activities inside the app.",
+      "Learners scan the class QR code to check in, view question papers and submit their files. Trainers mark attendance and record assessment results. A Singapore-time class calendar keeps sessions easy to find, and a clearly labelled demo lets anyone explore without an account.",
     ],
     highlights: [
-      "Passwordless email OTP for existing accounts",
-      "Personal courseware for assigned classes",
-      "Singapore-time monthly class calendar",
-      "Optional reminders before upcoming sessions",
-      "Learner and trainer role switching",
+      "Email one-time code or password sign-in",
+      "Slides, learner guides and activities in the app",
+      "QR code attendance check-in",
+      "Assessment papers, submissions and course feedback",
+      "Class calendar with optional reminders",
     ],
     platform: "Android",
     tech: "Kotlin · Jetpack Compose · Firebase",
@@ -871,13 +883,14 @@ export const MOBILE_APPS: MobileApp[] = [
   },
   {
     id: "aiexams",
-    name: "AI Exams",
+    name: "Certificate Practice Exams",
+    playName: "AI Exams",
     tagline: "Certification practice exams on the go",
     category: "Education · Certification",
     blurb:
       "The mobile practice app for Tertiary Exams — take the certification practice exams you own in a timed exam mode or an explained practice mode, with domain-by-domain score reports.",
     about: [
-      "AI Exams is the mobile companion to Tertiary Exams (exams.tertiaryinfotech.com). Sign in with a 6-digit email code — no password — and take the certification practice exams already linked to your account, anywhere.",
+      "Certificate Practice Exams is the mobile companion to Tertiary Exams (exams.tertiaryinfotech.com). Sign in with a 6-digit email code — no password — and take the certification practice exams already linked to your account, anywhere.",
       "Exam mode mirrors the real test with a countdown timer, flagged questions, a review screen and automatic submission when time runs out. Practice mode checks each answer with its explanation and exam domain. Every attempt ends with a PASS/FAIL score report broken down by domain, and your history and scores sync with your Tertiary Exams account on the web.",
     ],
     highlights: [
@@ -887,62 +900,95 @@ export const MOBILE_APPS: MobileApp[] = [
       "Score reports by exam domain, weakest first",
       "Passwordless email sign-in; progress synced with the web",
     ],
-    platform: "Android",
-    tech: "Kotlin · Jetpack Compose · Shared API",
+    platform: "iPhone, iPad & Android",
+    tech: "SwiftUI · Jetpack Compose · Shared API",
     accent: "amber",
+    ios: "https://apps.apple.com/app/id6781995308",
     android: "https://play.google.com/store/apps/details?id=sg.com.tertiarycourses.aiexams",
   },
   {
     id: "sketchbook-studio",
-    name: "Sketchbook Studio",
+    name: "LahLah Sketch",
     tagline: "Natural drawing studio with layers",
     category: "Art & Design",
     blurb:
-      "Sketch with 20 pressure-sensitive brushes, layers and multi-page sketchbooks, plus shapes, flood fills, mirror symmetry and effects — autosaved on-device, no account needed.",
+      "A natural drawing studio for tablets and phones — pressure-sensitive brushes, layers, multi-page sketchbooks, guides and symmetry, with images and PDFs to share.",
     about: [
-      "Sketchbook Studio is a natural drawing studio for Android tablets and phones. Choose from 20 brushes across inking, sketching and painting — from fountain pen and graphite pencil grades to watercolour, gouache and airbrush — and organise your work into multi-page sketchbooks with full layer control.",
-      "Add vector shapes, flood-fill enclosed areas, draw with vertical, horizontal or quad mirror symmetry, and finish with adjustments and one-tap filters. Stylus-first controls, pinch-zoom and gesture undo/redo make it feel at home on a tablet, and everything autosaves privately to your device.",
+      "LahLah Sketch is a natural drawing studio for iPad, iPhone and Android. Choose pencils, ink, watercolour and textured brushes, tune their size and opacity beside the canvas, and draw with a stylus or your finger.",
+      "Build an illustration with layers, opacity and blending, use symmetry for precise work, and finish with colour adjustments and effects. Keep your art in multi-page sketchbooks and export it when you are ready to share.",
     ],
     highlights: [
-      "20 pressure-sensitive brushes plus a Stardust particle brush",
-      "Layers with opacity, locking and live thumbnails",
-      "Multi-page sketchbooks with 8 page templates",
-      "Shapes, flood fill and mirror symmetry",
-      "Private — art autosaves on-device, no account",
+      "Pencil, ink, watercolour and texture brushes",
+      "Layers with opacity control",
+      "Multi-page sketchbooks",
+      "Symmetry, shapes, colour fills and effects",
+      "Works with a stylus or your finger",
     ],
-    platform: "Android",
-    tech: "Kotlin · Jetpack Compose",
+    platform: "iPhone, iPad & Android",
+    tech: "SwiftUI · Jetpack Compose",
     accent: "purple",
+    ios: "https://apps.apple.com/app/id6782660312",
     android: "https://play.google.com/store/apps/details?id=com.tertiaryinfotech.sketchbookstudioapp",
-    github: "https://github.com/alfredang/sketchbookapp",
+    github: "https://github.com/alfredang/lahlahsketchapp",
   },
   {
     id: "mindfulness",
-    name: "Tertiary Mindfulness",
+    name: "LahLah Zen",
     tagline: "Calm, guided breath meditation",
     category: "Health & Fitness · Meditation",
     blurb:
-      "Press start and a soothing voice guides your breath through a mindfulness session of 5 to 20 minutes, with optional background music — fully offline, no ads, no data collected.",
+      "Press Start and a soothing voice guides your breath, or sit without narration for up to an hour. Four voices in English and Chinese, with no account needed.",
     about: [
-      "Tertiary Mindfulness is a calm, simple guided-meditation app. A warm, unhurried voice leads you through settling in, noticing your breath and gently returning your attention each time the mind wanders.",
-      "Pick a 5, 10, 15 or 20-minute session, optionally add a track from your own device to play quietly beneath the narration, and control everything from a single distraction-free screen. The app makes no network requests, shows no ads and collects no data.",
+      "LahLah Zen is a calm, simple guided-meditation app. Choose Mindfulness, Breathing or Sitting, and an unhurried voice leads you through settling in, noticing your breath and gently returning your attention each time the mind wanders.",
+      "Prefer silence? Sit for 10, 20, 30 or 60 minutes with a soft bell to open and close the session, with or without music. Choose from four voices; pick a Chinese voice and the whole app changes to Chinese.",
     ],
     highlights: [
-      "Voice-guided mindfulness breath practice",
-      "5, 10, 15 or 20-minute sessions",
-      "Optional background music from your device",
-      "Completely offline, ad-free and private",
+      "Guided Mindfulness, Breathing and Sitting practices",
+      "Meditation without narration for 10 to 60 minutes",
+      "Four voices in English and Chinese",
+      "Choose how long each practice lasts",
+      "No account and no sign-up",
+    ],
+    platform: "iPhone & Android",
+    tech: "SwiftUI · Jetpack Compose",
+    accent: "green",
+    ios: "https://apps.apple.com/app/id6782172209",
+    android: "https://play.google.com/store/apps/details?id=com.tertiaryinfotech.mindfulnessapp",
+    github: "https://github.com/alfredang/lahlahzenapp",
+  },
+  {
+    id: "elements",
+    name: "LahLah Elements",
+    tagline: "The periodic table, brought to life",
+    category: "Education · Science",
+    blurb:
+      "Explore all 118 elements on an interactive periodic table — spin a 3D atom, heat the table until it melts, and test yourself with quick quizzes, all offline.",
+    about: [
+      "LahLah Elements turns the periodic table into something you can play with. Light up element families, colour the table by size or density, slide the temperature from absolute zero to the heat of the Sun, and watch history fill in the elements one by one.",
+      "Every element has an animated 3D atom, its everyday uses, key properties and the story of its discovery. Ask questions such as “Which element melts last?” and get answers from the library inside the app, so it works offline.",
+    ],
+    highlights: [
+      "All 118 elements on a table you can drag, pinch and tap",
+      "Animated 3D atoms with electrons in every shell",
+      "Heat, trends and discovery timeline views",
+      "Ask questions and take ten-question quizzes",
+      "No account, ads or trackers",
     ],
     platform: "Android",
     tech: "Kotlin · Jetpack Compose",
-    accent: "green",
-    android: "https://play.google.com/store/apps/details?id=com.tertiaryinfotech.mindfulnessapp",
-    github: "https://github.com/alfredang/mindfulnessapp",
+    accent: "cyan",
+    android: "https://play.google.com/store/apps/details?id=com.tertiaryinfotech.fractalexplorerapp",
+    github: "https://github.com/alfredang/lahlahelementsapp",
   },
 ];
 
 export function getMobileApp(slug: string): MobileApp | undefined {
   return MOBILE_APPS.find((a) => a.id === slug);
+}
+
+/** Store icon, saved by scripts/sync-app-store-listings.ts. */
+export function appIcon(app: MobileApp): string {
+  return `/app-icons/${app.id}.webp`;
 }
 
 /** Live portfolio counts: an app counts as live once it has a store link. */

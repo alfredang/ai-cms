@@ -2,6 +2,7 @@ import Link from "next/link";
 import { FaApple, FaGooglePlay, FaGithub } from "react-icons/fa6";
 import { HiArrowRight } from "react-icons/hi2";
 import type { MobileApp } from "@/lib/mobile-apps";
+import { AppIcon } from "./AppIcon";
 
 const ACCENT: Record<MobileApp["accent"], { line: string; chip: string; glow: string }> = {
   cyan: {
@@ -39,18 +40,20 @@ export function MobileAppCard({ app }: { app: MobileApp }) {
       <div
         className={`pointer-events-none absolute -top-12 -right-12 w-40 h-40 rounded-full bg-gradient-to-br ${a.glow} to-transparent blur-2xl opacity-60`}
       />
-      <div className="flex items-start justify-between gap-3 mb-3">
-        <div>
-          <h3 className="font-display font-bold text-lg leading-tight">
+      <div className="flex items-start gap-4 mb-3">
+        <AppIcon app={app} className="w-16 h-16" />
+        <div className="min-w-0">
+          <p className={`text-xs font-mono ${a.chip}`}>{app.category}</p>
+          <h3 className="mt-1 font-display font-bold text-lg leading-tight">
             <Link href={`/apps/${app.id}`} className="hover:text-(--color-cyan) transition">
               {app.name}
             </Link>
           </h3>
           <p className="text-sm text-(--color-cyan) mt-0.5">{app.tagline}</p>
+          {app.playName && (
+            <p className="text-xs text-(--color-muted) mt-0.5">On Google Play as “{app.playName}”</p>
+          )}
         </div>
-        <span className={`shrink-0 text-xs font-mono ${a.chip}`}>
-          {app.category}
-        </span>
       </div>
       <p className="text-sm text-(--color-muted) leading-relaxed flex-1">{app.blurb}</p>
       <p className="mt-4 text-xs font-mono text-white/60">{app.tech}</p>

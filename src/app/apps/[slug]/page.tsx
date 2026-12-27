@@ -6,8 +6,9 @@ import { Container } from "@/components/layout/Container";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { MobileAppLeadForm } from "@/components/sections/MobileAppLeadForm";
+import { AppIcon } from "@/components/sections/AppIcon";
 import { AppStoreBadge, GooglePlayBadge, GithubRepoButton } from "@/components/sections/StoreBadges";
-import { MOBILE_APPS, getMobileApp } from "@/lib/mobile-apps";
+import { MOBILE_APPS, appIcon, getMobileApp } from "@/lib/mobile-apps";
 import { APP_SCREENSHOTS } from "@/lib/mobile-app-screenshots";
 
 const SITE_URL = "https://www.tertiaryinfotech.com";
@@ -30,7 +31,8 @@ export async function generateMetadata({
   const storeNames = app.ios && app.android ? "the App Store and Google Play" : app.android ? "Google Play" : "the App Store";
   const description = `${app.blurb} Built by Tertiary Infotech Academy. Download on ${storeNames}.`;
   return {
-    title,
+    // The root layout's title template adds the brand suffix.
+    title: `${app.name} — ${app.tagline}`,
     description,
     keywords: `${app.name}, ${app.category}, native ${app.platform} app, mobile app development Singapore, ${app.tech}`,
     alternates: { canonical: pageUrl },
@@ -71,6 +73,8 @@ export default async function AppDetailPage({
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
     name: app.name,
+    ...(app.playName ? { alternateName: app.playName } : {}),
+    image: `${SITE_URL}${appIcon(app)}`,
     applicationCategory: app.category,
     operatingSystem: [app.ios && "iOS", app.android && "Android"].filter(Boolean).join(", "),
     description: app.about.join(" "),
@@ -118,10 +122,18 @@ export default async function AppDetailPage({
                   <HiDevicePhoneMobile className="w-4 h-4 text-(--color-cyan)" />
                   [ {app.category.toUpperCase()} · {app.platform.toUpperCase()} ]
                 </div>
-                <h1 className="font-display text-[clamp(2.25rem,5vw,3.5rem)] font-extrabold leading-[1.05] mb-3">
-                  {app.name}
-                </h1>
-                <p className="text-(--color-cyan) text-lg font-medium mb-5">{app.tagline}</p>
+                <div className="flex items-center gap-4 md:gap-5 mb-5">
+                  <AppIcon app={app} className="w-20 h-20 md:w-24 md:h-24" eager />
+                  <div className="min-w-0">
+                    <h1 className="font-display text-[clamp(1.75rem,4.5vw,3.5rem)] font-extrabold leading-[1.05]">
+                      {app.name}
+                    </h1>
+                    <p className="mt-2 text-(--color-cyan) text-lg font-medium">{app.tagline}</p>
+                    {app.playName && (
+                      <p className="mt-1 text-sm text-(--color-muted)">On Google Play as “{app.playName}”</p>
+                    )}
+                  </div>
+                </div>
                 <p className="text-(--color-muted) text-lg max-w-2xl mb-6">{app.blurb}</p>
                 <div className="flex flex-wrap items-center gap-3">
                   {app.ios && <AppStoreBadge href={app.ios} />}
