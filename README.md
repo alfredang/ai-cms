@@ -120,7 +120,7 @@ Built for Tertiary Infotech Academy, the codebase is structured to be re-used as
 | **AI (public chatbot)** | Anthropic **Claude Agent SDK** — `CLAUDE_CODE_OAUTH_TOKEN` |
 | **AI (admin assist)** | Anthropic **Claude Agent SDK** — same OAuth token, no per-call billing |
 | **Editor** | TipTap 2 with image upload + slash commands |
-| **Email** | Nodemailer + Gmail OAuth2 (via `googleapis`) |
+| **Email** | Gmail REST API with OAuth2 (via `googleapis`) |
 | **Encryption** | AES-256-GCM (Node `crypto`) for credentials at rest |
 | **UI** | Tailwind CSS 4 (dark + neon theme) · Framer Motion 12 · react-icons · custom design tokens |
 | **Validation** | Zod 3 |
@@ -143,7 +143,7 @@ Built for Tertiary Infotech Academy, the codebase is structured to be re-used as
                              │
 ┌────────────────────────────▼───────────────────────────────────────┐
 │                          Data Layer                                │
-│   PostgreSQL (Drizzle ORM) · local /public/uploads · Gmail OAuth2  │
+│   PostgreSQL (Drizzle ORM) · Cloudflare R2 media · Gmail OAuth2    │
 │   Encrypted secrets in `settings` table                            │
 └────────────────────────────────────────────────────────────────────┘
 ```
@@ -175,6 +175,20 @@ npm run dev
 Visit:
 - `http://localhost:3070` — public site
 - `http://localhost:3070/admin` — admin (redirects to `/admin/login`)
+
+### Rebuild a lost local database
+
+Production is not reachable from a developer machine, so `db:restore-local` reads the published posts and pages back from the live site into an **empty** local database:
+
+```bash
+createdb tertiaryinfotech
+npm run db:push
+npm run db:restore-local                          # add: -- --backup <posts.json> to reuse a dump of post rows
+npx tsx --env-file=.env scripts/add-legacy-redirects.ts
+npx tsx --env-file=.env scripts/seed-blocklist.ts
+```
+
+It only writes to a localhost database, and it switches off the hourly local → production sync so the copy cannot overwrite production. Leads, drafts, noindex pages, saved credentials and admin settings are not on the public site, so they are not restored.
 
 > This project runs on **port 3070**, not Next's default 3000. `AUTH_URL` and `NEXT_PUBLIC_SITE_URL` in `.env` must agree with it or Auth.js will issue cookies for the wrong host.
 
@@ -240,6 +254,8 @@ scripts/
   seed-categories.ts          Default category taxonomy
   reset-header-menu.ts        Rewrite header menu items
   push-to-remote.ts           Push local content to production
+  restore-local-db.ts         Rebuild an empty local database from the live site
+  sync-app-store-listings.ts  Check app titles and icons against the stores
   add-legacy-redirects.ts     301s for legacy WordPress URLs
   mark-legacy-noindex.ts      Hide imported theme-demo pages from search
 ```
@@ -254,6 +270,7 @@ scripts/
 | `npm run db:push` | Apply schema to DB (dev only) |
 | `npm run db:migrate` | Run migrations (production) |
 | `npm run seed:admin` | Seed admin user + default menus |
+| `npm run db:restore-local` | Rebuild an empty local DB from the live site |
 
 ## Deployment
 

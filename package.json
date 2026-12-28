@@ -11,6 +11,7 @@
     "db:migrate": "drizzle-kit migrate",
     "db:push": "drizzle-kit push",
     "db:studio": "drizzle-kit studio",
+    "db:restore-local": "tsx --env-file=.env scripts/restore-local-db.ts",
     "seed:admin": "tsx --env-file=.env scripts/seed-admin.ts",
     "migrate:r2": "tsx --env-file=.env scripts/migrate-uploads-to-r2.ts",
     "regen:covers": "tsx --env-file=.env scripts/regenerate-post-covers.ts",
