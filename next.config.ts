@@ -34,6 +34,8 @@ const nextConfig: NextConfig = {
         destination: "https://www.tertiaryinfotech.com/:path",
         permanent: true,
       },
+      // Fractal Wallpaper became LahLah Elements under the same App Store listing.
+      { source: "/apps/fractal", destination: "/apps/elements", permanent: true },
       { source: "/category/:path*", destination: "/blog", permanent: true },
       { source: "/tag/:path*", destination: "/blog", permanent: true },
       { source: "/author/:path*", destination: "/blog", permanent: true },

@@ -26,7 +26,8 @@ export async function generateMetadata({
   const app = getMobileApp(slug);
   if (!app) return {};
   const pageUrl = `${SITE_URL}/apps/${app.id}`;
-  const shot = APP_SCREENSHOTS[app.id]?.[0];
+  const firstShot = APP_SCREENSHOTS[app.id]?.[0];
+  const shot = firstShot && new URL(firstShot, SITE_URL).href;
   const title = `${app.name} — ${app.tagline} | Tertiary Infotech Academy`;
   const storeNames = app.ios && app.android ? "the App Store and Google Play" : app.android ? "Google Play" : "the App Store";
   const description = `${app.blurb} Built by Tertiary Infotech Academy. Download on ${storeNames}.`;
@@ -82,7 +83,7 @@ export default async function AppDetailPage({
     ...(downloadUrls.length ? { downloadUrl: downloadUrls } : {}),
     offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
     author: { "@type": "Organization", name: "Tertiary Infotech Academy", url: SITE_URL },
-    ...(shots.length ? { screenshot: shots } : {}),
+    ...(shots.length ? { screenshot: shots.map((src) => new URL(src, SITE_URL).href) } : {}),
   };
 
   const breadcrumbLd = {

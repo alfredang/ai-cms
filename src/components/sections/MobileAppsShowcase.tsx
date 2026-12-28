@@ -6,8 +6,8 @@ import { MobileAppCard } from "./MobileAppCard";
 import { MobileAppCounts } from "./MobileAppCounts";
 
 export function MobileAppsShowcase() {
-  // Feature 6 apps on the homepage (Fractal lives on the full portfolio page).
-  const featured = MOBILE_APPS.filter((a) => a.id !== "fractal").slice(0, 6);
+  // Feature 6 apps on the homepage; the rest are on the full portfolio page.
+  const featured = MOBILE_APPS.slice(0, 6);
   return (
     <section id="mobile-apps" className="relative pt-4 pb-6 overflow-hidden scroll-mt-20">
       <div

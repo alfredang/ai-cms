@@ -1,19 +1,89 @@
 /**
- * Refresh the portfolio's app icons from the App Store and Google Play, and
- * report every title in src/lib/mobile-apps.ts that no longer matches its
- * live store listing. Icons are written to public/app-icons/<id>.webp.
+ * Refresh the portfolio's app icons and report every title in
+ * src/lib/mobile-apps.ts that differs from its live store listing. Icons are
+ * written to public/app-icons/<id>.webp.
+ *
+ * The icon in the local iOS project wins: after a redesign the stores keep the
+ * old one until the update passes review. Without the project folder (set
+ * MOBILE_IOS_DIR if it is elsewhere) the store icon is used.
  *
  *   npx tsx scripts/sync-app-store-listings.ts
  *
  * Exits 1 when a title differs or a listing is missing. Titles are not
  * rewritten: a rename can mean a different app, so the copy needs a look too.
+ * A difference is expected while a renamed app waits for store review.
  */
-import { mkdir } from "node:fs/promises";
+import { mkdir, readdir } from "node:fs/promises";
+import os from "node:os";
 import path from "node:path";
 import sharp from "sharp";
 import { MOBILE_APPS, appIcon } from "../src/lib/mobile-apps";
 
 type Listing = { title: string; icon: string };
+
+const IOS_DIR = process.env.MOBILE_IOS_DIR ?? path.join(os.homedir(), "projects/tertiary/mobile/iOS");
+
+/** App id → its asset catalogue in the local iOS projects, without ".xcassets". */
+const LOCAL_ICONS: Record<string, string> = {
+  potluckhub: "potluckapp/Potluck/Assets",
+  sgmrt: "sgmrtapp/SGMRTApp/Assets",
+  tapcard: "lahlahcardapp/Tapcard/Resources/Assets",
+  runtrack: "lahlahrun/RunTrackGPS/RunTrackGPS/Resources/Assets",
+  sudoku: "sudokuapp/SudokuApp/Resources/Assets",
+  notepad: "lahlahnoteapp/Resources/Assets",
+  ai4kids: "ai4kidsapp/Resources/Assets",
+  iotflow: "iotplatformapp/IoTFlow/Assets",
+  wordsearch: "crosswordpuzzleapp/CrosswordPuzzleApp/Resources/Assets",
+  tangpoems: "tangpeoms/TangPoems/Assets",
+  sgbus: "sgbusapp/SGBusApp/Assets",
+  hanyupinyin: "hanyupinyinapp/HanyuPinyin/Assets",
+  zenasana: "lahlahyogaapp/Resources/Assets",
+  passportphoto: "lahlahpassportphotoapp/Resources/Assets",
+  speedtyping: "speedtypingapp/SpeedTyping/Resources/Assets",
+  "music-theory-maestro": "musictheoryapp/Resources/Assets",
+  spinwheel: "lahlahspinapp/Resources/Assets",
+  freefood: "freefoodapp/freefoodapp/Assets",
+  sgcarpark: "sgcarparkapp/sgcarpark/Resources/Assets",
+  phonics: "phonicsapp/Resources/Assets",
+  hrms: "hrmsapp/TertiaryHRMSiOSApp/Resources/Assets",
+  markdown: "lahlahwikiapp/Sources/Assets",
+  wifispeed: "wifispeedapp/WiFiSpeed/Assets",
+  daodejing: "daodejingapp/Resources/Assets",
+  diamondsutra: "jingangjinapp/Resources/Assets",
+  weather: "lahlahweatherapp/Resources/Assets",
+  planner: "lahlahopc/PlannerApp/Assets",
+  sgevcharging: "sgevcharingapp/SGEVCharging/Resources/Assets",
+  travelexpense: "lahlahexpenseapp/LahLahExpense/Assets",
+  tertiarycourses: "tertiarycoursesapp/TertiaryCoursesApp/Assets",
+  "tc-lms-my": "tertiarycoursesmyapp/TertiaryCoursesApp/Assets",
+  "tc-lms-gh": "tertiarycoursesghapp/TertiaryCoursesApp/Assets",
+  sgtutors: "sgtutorsapp/SGTutorsApp/Assets",
+  localtourguides: "localtourguidesapp/LocalTourGuides/Assets",
+  scanner: "lahlahscan/DocumentScannerApp/Resources/Assets",
+  "lahlah-voice": "lahlahvoiceapp/Assets/iOS",
+  "tia-lms": "ailmstmsapp/App/Assets",
+  "tia-pei-lms": "tiapeiapp/TIALMS/Assets",
+  aiexams: "aiexamapp/AIExams/Resources/Assets",
+  "sketchbook-studio": "lahlahsketchapp/Sketchbook/Assets",
+  mindfulness: "lahlahzenapp/MindfulnessPractice/Resources/Assets",
+  elements: "lahlahelementsapp/LahLahElements/Resources/Assets",
+};
+
+/** The largest square iOS icon in the app's local project, if there is one. */
+async function localIcon(id: string): Promise<string | null> {
+  if (!LOCAL_ICONS[id]) return null;
+  const dir = path.join(IOS_DIR, `${LOCAL_ICONS[id]}.xcassets`, "AppIcon.appiconset");
+  const files = await readdir(dir).catch(() => [] as string[]);
+  let best: { file: string; width: number } | null = null;
+  for (const name of files) {
+    // Mac icons share the folder but have their own rounded shape.
+    if (!name.endsWith(".png") || /mac/i.test(name)) continue;
+    const file = path.join(dir, name);
+    const { width = 0, height } = await sharp(file).metadata();
+    if (width === height && width >= 512 && width > (best?.width ?? 0)) best = { file, width };
+  }
+  return best?.file ?? null;
+}
 
 const UA =
   "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0 Safari/537.36";
@@ -77,14 +147,19 @@ async function main() {
       report(`${app.id}: Google Play title is "${shown}", Google Play says "${play.title}"`);
     }
 
-    const icon = ios?.icon ?? play?.icon;
-    if (!icon) continue;
-    const res = await get(icon);
-    if (!res.ok) {
-      report(`${app.id}: icon HTTP ${res.status}`);
-      continue;
+    let source: string | Buffer | null = await localIcon(app.id);
+    if (!source) {
+      const icon = ios?.icon ?? play?.icon;
+      if (!icon) continue;
+      const res = await get(icon);
+      if (!res.ok) {
+        report(`${app.id}: icon HTTP ${res.status}`);
+        continue;
+      }
+      source = Buffer.from(await res.arrayBuffer());
+      console.log(`  ${app.id}: no local icon, used the store's`);
     }
-    await sharp(Buffer.from(await res.arrayBuffer()))
+    await sharp(source)
       .resize(256, 256)
       .webp({ quality: 88 })
       .toFile(path.join(root, appIcon(app)));

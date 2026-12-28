@@ -255,7 +255,7 @@ scripts/
   reset-header-menu.ts        Rewrite header menu items
   push-to-remote.ts           Push local content to production
   restore-local-db.ts         Rebuild an empty local database from the live site
-  sync-app-store-listings.ts  Check app titles and icons against the stores
+  sync-app-store-listings.ts  Refresh app icons (local iOS projects first, then the stores) and check titles
   add-legacy-redirects.ts     301s for legacy WordPress URLs
   mark-legacy-noindex.ts      Hide imported theme-demo pages from search
 ```

@@ -1,5 +1,6 @@
 // App Store screenshots scraped from each app's public listing (Apple mzstatic CDN).
-// Regenerate by re-scraping the App Store pages if listings change.
+// Regenerate by re-scraping the App Store pages if listings change. Paths starting
+// with "/" are files in public/app-screenshots.
 
 export const APP_SCREENSHOTS: Record<string, string[]> = {
   potluckhub: [
@@ -30,12 +31,6 @@ export const APP_SCREENSHOTS: Record<string, string[]> = {
     "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/e5/78/28/e57828a6-0dc4-39f4-acef-f98a5e83dc80/iphone65-02-editor.png/600x1300bb.webp",
     "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/65/18/34/65183470-90c6-293f-b6e6-9fe1d9a93430/iphone65-03-diagrams.png/600x1300bb.webp",
   ],
-  fractal: [
-    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/d0/d5/39/d0d539e8-26e4-8ec2-e081-9e9e23309df9/Seahorse_Valley.png/600x1300bb.webp",
-    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/31/34/60/313460db-0957-a3d7-f443-34a1a8a3f819/Candy_Spiral.png/600x1300bb.webp",
-    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/a9/4d/48/a94d48eb-2253-3f22-bc25-68738b766695/0_Electric_Julia.png/600x1300bb.webp",
-    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/cd/5e/1b/cd5e1bf0-434e-aae6-3e61-f2edafbe9fa5/Burning_Bow.png/600x1300bb.webp",
-  ],
   ai4kids: [
     "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/80/95/bc/8095bcb6-5880-f6be-747f-1df1ce6ac533/ip-01.png/600x1300bb.webp",
     "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/fe/62/52/fe6252f1-e468-9b6b-55b5-a39cc8abe928/ip-02.png/600x1300bb.webp",
@@ -62,13 +57,6 @@ export const APP_SCREENSHOTS: Record<string, string[]> = {
     "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/cb/fc/e1/cbfce15c-18ec-30cd-3f1b-ba248cf9fcb4/05-settings.png/600x1300bb.webp",
     "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/09/fc/6c/09fc6c1c-3a4a-58a7-470f-d90f773bf031/06-sentences.png/600x1300bb.webp",
   ],
-  zenasana: [
-    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/ae/f7/5a/aef75a8c-23ba-8508-c068-2632205779e6/1-poses.png/600x1300bb.webp",
-    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/ec/40/54/ec4054c4-7ac9-1fc3-c53d-8c5bdb8d0c9f/2-detail.png/600x1300bb.webp",
-    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/b0/1e/29/b01e290e-592d-9903-b73e-9fef80d53017/3-sequences.png/600x1300bb.webp",
-    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/f6/bd/b0/f6bdb0bf-ec26-3488-9595-18133de9603b/4-player.png/600x1300bb.webp",
-    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/df/c2/b4/dfc2b4f8-37d1-899b-7ffb-56d974d606dd/5-about.png/600x1300bb.webp",
-  ],
   passportphoto: [
     "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/a6/07/0e/a6070e62-14de-20b5-ffe2-fbaae9855652/iphone_1_home.png/600x1300bb.webp",
     "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/a5/a5/5b/a5a55bcb-970f-ac07-67d8-8b4ac009854f/iphone_2_photos.png/600x1300bb.webp",
@@ -80,19 +68,6 @@ export const APP_SCREENSHOTS: Record<string, string[]> = {
     "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/52/63/b8/5263b880-adfc-2731-88a8-5db39d7b61bc/learn.png/600x1300bb.webp",
     "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/98/71/16/9871169b-eca1-259e-4f9a-303ee5c9460f/practice.png/600x1300bb.webp",
     "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/7c/11/83/7c11839b-e2e2-5940-0500-9413897ee113/test.png/600x1300bb.webp",
-  ],
-  "music-theory-maestro": [
-    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/b9/ca/77/b9ca77ad-d08b-406c-5900-a8af97746f40/1-learn.png/600x1300bb.webp",
-    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/3a/a7/fe/3aa7fe15-04d9-30c2-a902-88a1304b6d2a/2-scales-wheel.png/600x1300bb.webp",
-    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/42/e3/1b/42e31b6a-0c5a-a380-e9f5-a6926fd9a314/3-notation-exam.png/600x1300bb.webp",
-    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/93/07/9c/93079cda-f4ca-d991-f2df-c3ccfb23271d/4-chords.png/600x1300bb.webp",
-    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/a5/ec/19/a5ec19ba-2832-44ec-6ec7-412521d84935/5-exams.png/600x1300bb.webp",
-  ],
-  spinwheel: [
-    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/cd/fb/d9/cdfbd91f-9329-dba7-56c4-5267ffd4027f/01-wheel.png/600x1300bb.webp",
-    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/b9/24/5d/b9245d7a-eeaa-6f68-4a3d-f041385a00f1/02-celebration.png/600x1300bb.webp",
-    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/5b/51/d7/5b51d709-6545-2f9a-40c8-f9f2b302d9f7/03-feedback.png/600x1300bb.webp",
-    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/d4/e2/d9/d4e2d919-50f2-b859-df2b-e77387da7d17/04-about.png/600x1300bb.webp",
   ],
   phonics: [
     "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/74/f0/d6/74f0d607-00c8-5e43-17fb-1107078e4505/1-learn.png/600x1300bb.webp",
@@ -169,11 +144,6 @@ export const APP_SCREENSHOTS: Record<string, string[]> = {
     "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/7b/56/ca/7b56ca4e-a438-dd2d-9cdf-b24ca24a6523/05-calendar.png/600x1300bb.webp",
     "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/cd/a9/aa/cda9aa63-d869-129f-8d07-04481e213f93/06-certificates.png/600x1300bb.webp",
   ],
-  travelexpense: [
-    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/7d/56/e8/7d56e8c4-37ec-3c0f-b65a-6e414dfd328c/1-assistant.png/600x1300bb.webp",
-    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/76/2a/9d/762a9db0-89a3-7d25-cf00-ed127e5821e0/2-expenses.png/600x1300bb.webp",
-    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/d5/c3/1c/d5c31c77-3e4c-945b-7b84-fbc80df94e13/3-itinerary.png/600x1300bb.webp",
-  ],
   scanner: [
     "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/d1/c1/6f/d1c16fbe-793c-c9b6-0aa8-3ccd44f6268c/iphone-6.9-home.png/600x1300bb.webp",
     "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/70/62/1f/70621fdc-1ca6-dffe-d1f6-cbe451fc0470/iphone-6.9-files.png/600x1300bb.webp",
@@ -222,5 +192,38 @@ export const APP_SCREENSHOTS: Record<string, string[]> = {
     "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/96/91/ef/9691ef38-c3ba-254c-32b9-809b2ffb3b35/3-notes.png/600x1300bb.webp",
     "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/98/67/e0/9867e042-74b6-e4ae-7762-9b2e2f224e7b/4-personalize.png/600x1300bb.webp",
     "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/c6/e9/bc/c6e9bc9a-a776-e72e-039c-fcc7ce88e073/5-about.png/600x1300bb.webp",
+  ],
+  // From the app projects: rebranded apps whose store screenshots may still be the old design.
+  zenasana: [
+    "/app-screenshots/zenasana-1.webp",
+    "/app-screenshots/zenasana-2.webp",
+    "/app-screenshots/zenasana-3.webp",
+    "/app-screenshots/zenasana-4.webp",
+    "/app-screenshots/zenasana-5.webp",
+    "/app-screenshots/zenasana-6.webp",
+  ],
+  "music-theory-maestro": [
+    "/app-screenshots/music-theory-maestro-1.webp",
+    "/app-screenshots/music-theory-maestro-2.webp",
+    "/app-screenshots/music-theory-maestro-3.webp",
+    "/app-screenshots/music-theory-maestro-4.webp",
+    "/app-screenshots/music-theory-maestro-5.webp",
+    "/app-screenshots/music-theory-maestro-6.webp",
+  ],
+  spinwheel: [
+    "/app-screenshots/spinwheel-1.webp",
+    "/app-screenshots/spinwheel-2.webp",
+  ],
+  travelexpense: [
+    "/app-screenshots/travelexpense-1.webp",
+    "/app-screenshots/travelexpense-2.webp",
+    "/app-screenshots/travelexpense-3.webp",
+  ],
+  elements: [
+    "/app-screenshots/elements-1.webp",
+    "/app-screenshots/elements-2.webp",
+    "/app-screenshots/elements-3.webp",
+    "/app-screenshots/elements-4.webp",
+    "/app-screenshots/elements-5.webp",
   ],
 };

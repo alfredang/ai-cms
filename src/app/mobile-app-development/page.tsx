@@ -179,7 +179,7 @@ const FAQ = [
   },
   {
     q: "Do you build the backend too?",
-    a: "Yes, when the app needs one. Apps like PotLuckHub run on a shared API that also serves the web and Android clients. Offline apps like Tertiary Sudoku, Fractal Wallpaper and LahLah Scan need no server at all — we'll tell you which camp your app is in.",
+    a: "Yes, when the app needs one. Apps like PotLuckHub run on a shared API that also serves the web and Android clients. Offline apps like Tertiary Sudoku, LahLah Elements and LahLah Scan need no server at all — we'll tell you which camp your app is in.",
   },
   {
     q: "Will future updates ship automatically?",

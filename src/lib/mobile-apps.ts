@@ -5,7 +5,11 @@
 export type MobileApp = {
   /** Stable key for React lists AND the /apps/[slug] route slug. */
   id: string;
-  /** Live store title: the App Store's, or Google Play's for Android-only apps. */
+  /**
+   * Current app title. Normally the App Store's (Google Play's for Android-only
+   * apps); right after a rebrand, the new name from the app project, because the
+   * stores show the old one until the update passes review.
+   */
   name: string;
   /** Google Play title, only when it is worded differently from `name`. */
   playName?: string;
@@ -181,28 +185,6 @@ export const MOBILE_APPS: MobileApp[] = [
     github: "https://github.com/alfredang/lahlahnoteapp",
   },
   {
-    id: "fractal",
-    name: "Fractal Wallpaper",
-    tagline: "GPU-accelerated fractal art",
-    category: "Graphics & Design",
-    blurb:
-      "Grow Mandelbrot, Julia, Burning Ship and Celtic fractals from a seed, recolour with eight palettes and save as wallpaper — GPU-accelerated and fully offline.",
-    about: [
-      "Fractal Wallpaper is a GPU-accelerated fractal art studio for iPhone and iPad. Grow Mandelbrot, Julia, Burning Ship, Tricorn, Phoenix and Celtic fractals from a seed, then recolour them with eight palettes to make your own infinite artwork.",
-      "Rendering runs on Metal for smooth, real-time exploration, and finished pieces save straight to your photo library as wallpaper. It is fully offline and collects no data.",
-    ],
-    highlights: [
-      "Six fractal families from a single seed",
-      "Eight recolour palettes",
-      "Real-time GPU rendering with Metal",
-      "Save artwork as wallpaper — fully offline",
-    ],
-    platform: "iPhone & iPad",
-    tech: "SwiftUI · Metal",
-    accent: "purple",
-    ios: "https://apps.apple.com/app/id6780266278",
-  },
-  {
     id: "ai4kids",
     name: "AI4Kids",
     tagline: "Play-and-learn for ages 4–16",
@@ -349,23 +331,24 @@ export const MOBILE_APPS: MobileApp[] = [
   },
   {
     id: "zenasana",
-    name: "ZenAsana",
-    tagline: "A calm yoga companion",
+    name: "LahLah Yoga",
+    tagline: "Animated poses and flows",
     category: "Health & Fitness · Yoga",
     blurb:
-      "A beautifully simple yoga companion — browse essential poses with Sanskrit names, animated figures and step-by-step instructions, then flow through guided sequences.",
+      "Yoga you watch instead of read — 27 poses shown as moving figures, plus six timed flows that move and breathe with you. Works offline, with no account and no ads.",
     about: [
-      "ZenAsana is a calm, beautifully simple yoga companion for iPhone and iPad. Browse a library of essential poses, each with its common and Sanskrit name, an animated figure, difficulty level, clear step-by-step instructions and key benefits. Poses are organised by stance state — Standing, Seated, Supine, Prone, Kneeling, Balancing, Inversion and Restorative — so you can quickly find exactly what your body needs.",
-      "When you are ready to move, flow through popular guided sequences like Sun Salutation A and a morning wake-up, with a timed player to keep you in rhythm. Filter by stance or search by name, all in a clean white design built natively in SwiftUI.",
+      "LahLah Yoga, formerly ZenAsana, shows you yoga instead of describing it. Every pose is an animated demo: a figure moves step by step into the pose while a warm glow shows where you should feel it. Slow it down, pause it, switch sides, or tap a picture to jump to a step.",
+      "When you are ready to move, follow one of six timed flows of three to six minutes, including Sun Salutation A, Morning Wake-Up and Evening Wind-Down. The figure enters each pose, holds it and breathes with you until the time is up. Find poses by picture, or search by English or Sanskrit name.",
     ],
     highlights: [
-      "Library of essential poses with Sanskrit names",
-      "Animated figures, instructions and key benefits",
-      "Organised by stance state — filter or search",
-      "Timed guided sequences like Sun Salutation A",
+      "27 animated poses with slow motion, pause and side switching",
+      "Six timed flows from three to six minutes",
+      "A glow that shows where each pose is felt",
+      "Light, dark or system theme",
+      "Works offline — no account, ads or tracking",
     ],
     platform: "iPhone & iPad",
-    tech: "SwiftUI",
+    tech: "SwiftUI · Canvas",
     accent: "blue",
     ios: "https://apps.apple.com/app/id6782540959",
     github: "https://github.com/alfredang/lahlahyogaapp",
@@ -419,14 +402,14 @@ export const MOBILE_APPS: MobileApp[] = [
   },
   {
     id: "music-theory-maestro",
-    name: "Music Theory Maestro",
+    name: "LahLah Music",
     tagline: "Scales, chords & grade exams",
     category: "Education · Music",
     blurb:
-      "A complete interactive music-theory tutor for iPhone and iPad — notation, clefs, the Wheel of Scales, chords, playable examples and Grade 1-8 mock exams. Offline, no account required.",
+      "A complete interactive music-theory tutor — notation, clefs, the Wheel of Scales, chords, playable examples and Grade 1-8 mock exams. Offline, no account required.",
     about: [
-      "Music Theory Maestro teaches music theory from the first note through advanced harmony. Learners work through notation, staff reading, ledger lines, treble, bass and alto clefs, rhythm, intervals, key signatures, cadences, modes, transposition and modulation in a native iPhone and iPad app.",
-      "The app makes theory audible and visual: a custom SwiftUI notation engine renders real staff examples, an interactive piano highlights notes, the Wheel of Scales maps the circle of fifths, and built-in audio plays notes, scales, chords and progressions so learners can connect symbols with sound.",
+      "LahLah Music, formerly Music Theory Maestro, teaches music theory from the first note through advanced harmony. Learners work through notation, staff reading, ledger lines, treble, bass and alto clefs, rhythm, intervals, key signatures, cadences, modes, transposition and modulation in native apps for iPhone, iPad and Android.",
+      "The app makes theory audible and visual: a custom notation engine renders real staff examples, an interactive piano highlights notes, the Wheel of Scales maps the circle of fifths, and built-in audio plays notes, scales, chords and progressions so learners can connect symbols with sound.",
       "For exam preparation, Grade 1-8 mock exams combine notation-reading questions, multiple-choice theory checks, instant explanations, scoring and best-score tracking. Everything works offline with no account and no data collection.",
     ],
     highlights: [
@@ -438,33 +421,33 @@ export const MOBILE_APPS: MobileApp[] = [
     platform: "iPhone, iPad & Android",
     tech: "SwiftUI · AVAudioEngine · Canvas",
     accent: "cyan",
-    ios: "https://apps.apple.com/us/app/music-theory-maestro/id6782606403",
+    ios: "https://apps.apple.com/app/id6782606403",
     android: "https://play.google.com/store/apps/details?id=com.tertiaryinfotech.musictheorymaestro",
     github: "https://github.com/alfredang/musictheoryapp",
   },
   {
     id: "spinwheel",
-    name: "Spin Wheel Fun",
+    name: "LahLah Spin",
     tagline: "Let the wheel decide",
     category: "Entertainment",
     blurb:
-      "A colourful fortune wheel for fair decisions — add up to 20 choices, press SPIN, and let the pointer pick a random winner with sound, confetti and celebration.",
+      "A colourful prize wheel for fair decisions — add up to 20 choices, press SPIN, and let the pointer pick a random winner with sound, confetti and celebration.",
     about: [
-      "Spin Wheel Fun turns every decision into a celebration. Can't decide what to eat, who goes first or which task to tackle next? Add your choices, press the big SPIN button, and let the wheel pick for you — fair and square.",
-      "Add up to 20 custom labels (names, foods, chores, prizes — anything), enjoy a smooth, realistic spin with sound effects, and watch the balloons, confetti and celebration music when a winner lands. Sound, music and effects are all toggleable, in a native SwiftUI iPhone app.",
+      "LahLah Spin, formerly Spin Wheel Fun, turns every decision into a celebration. Can't decide what to eat, who goes first or which task to tackle next? Add your choices, press the big SPIN button, and let the wheel pick for you — fair and square.",
+      "Add up to 20 choices, enjoy a smooth, realistic spin with sound effects, and watch the balloons and confetti when a winner lands. Remove the winner so the next spin picks someone else, then bring everyone back with one tap — handy for lucky draws, classrooms and parties.",
     ],
     highlights: [
       "Add up to 20 custom choices",
-      "One big SPIN button with a realistic spin",
+      "Remove the winner and spin again for the next prize",
       "Celebration music, balloons and confetti on a win",
       "Toggle sound, music and effects",
     ],
-    platform: "iPhone & Android",
-    tech: "SwiftUI",
+    platform: "iPhone, iPad & Android",
+    tech: "SwiftUI · Jetpack Compose",
     accent: "purple",
     ios: "https://apps.apple.com/app/id6782566345",
     android: "https://play.google.com/store/apps/details?id=com.tertiaryinfotech.spinwheelfunapp",
-    github: "https://github.com/alfredang/spinningwheelapp",
+    github: "https://github.com/alfredang/lahlahspinapp",
   },
   {
     id: "freefood",
@@ -733,13 +716,13 @@ export const MOBILE_APPS: MobileApp[] = [
   },
   {
     id: "travelexpense",
-    name: "Tertiary Travel Expense",
-    tagline: "Track trip spending by voice",
+    name: "LahLah Expense",
+    tagline: "Chat & voice trip spending",
     category: "Finance · Travel",
     blurb:
       "Log a travel expense by typing or speaking one sentence — on-device Apple Intelligence words it cleanly, live ECB rates convert it to your home currency, and a MapKit itinerary planner rounds out the trip.",
     about: [
-      "Tertiary Travel Expense is the fastest way to track spending on a trip. Tell the built-in assistant what you spent — by typing or dictating a single sentence like \"Ramen lunch 1200 yen at Ichiran Shibuya\" — and the expense is logged, worded nicely, and converted to your home currency in one step. Foreign price and home-currency price sit side by side using European Central Bank reference rates across 30+ currencies, with the trip total grouped by day.",
+      "LahLah Expense, formerly Tertiary Travel Expense, is the fastest way to track spending on a trip. Tell the built-in assistant what you spent — by typing or dictating a single sentence like \"Ramen lunch 1200 yen at Ichiran Shibuya\" — and the expense is logged, worded nicely, and converted to your home currency in one step. Foreign price and home-currency price sit side by side using European Central Bank reference rates across 30+ currencies, with the trip total grouped by day.",
       "Apple Intelligence Foundation Models phrase each entry entirely on-device, so nothing leaves your iPhone. Purchases can carry the shop or place they happened at and open in Apple Maps with one tap, and a MapKit itinerary planner lets you plan stops day by day with real place search and directions. A native SwiftUI app built on SwiftData with iCloud sync — no account, no ads, no tracking.",
     ],
     highlights: [
@@ -752,8 +735,8 @@ export const MOBILE_APPS: MobileApp[] = [
     platform: "iPhone & iPad",
     tech: "SwiftUI · SwiftData · Apple Intelligence · MapKit",
     accent: "amber",
-    ios: "https://apps.apple.com/app/tertiary-travel-expense/id6786986762",
-    github: "https://github.com/alfredang/travelexpensetrackingapp",
+    ios: "https://apps.apple.com/app/id6786986762",
+    github: "https://github.com/alfredang/lahlahexpenseapp",
   },
   {
     id: "tertiarycourses",
@@ -1072,11 +1055,12 @@ export const MOBILE_APPS: MobileApp[] = [
       "Ask questions and take ten-question quizzes",
       "No account, ads or trackers",
     ],
-    platform: "Android",
-    tech: "Kotlin · Jetpack Compose",
+    platform: "iPhone, iPad & Android",
+    tech: "SwiftUI · Jetpack Compose",
     accent: "cyan",
+    ios: "https://apps.apple.com/app/id6780266278",
     android: "https://play.google.com/store/apps/details?id=com.tertiaryinfotech.fractalexplorerapp",
-    github: "https://github.com/alfredang/lahlahelementsapp_android",
+    github: "https://github.com/alfredang/lahlahelementsapp",
   },
 ];
 
@@ -1084,7 +1068,7 @@ export function getMobileApp(slug: string): MobileApp | undefined {
   return MOBILE_APPS.find((a) => a.id === slug);
 }
 
-/** Store icon, saved by scripts/sync-app-store-listings.ts. */
+/** App icon, saved by scripts/sync-app-store-listings.ts. */
 export function appIcon(app: MobileApp): string {
   return `/app-icons/${app.id}.webp`;
 }
