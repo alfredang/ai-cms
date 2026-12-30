@@ -70,11 +70,12 @@ export const APP_SCREENSHOTS: Record<string, string[]> = {
     "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/7c/11/83/7c11839b-e2e2-5940-0500-9413897ee113/test.png/600x1300bb.webp",
   ],
   phonics: [
-    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/74/f0/d6/74f0d607-00c8-5e43-17fb-1107078e4505/1-learn.png/600x1300bb.webp",
-    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/0f/5d/8e/0f5d8e31-d2d4-4b87-dfbf-bbe351b1adcf/2-detail.png/600x1300bb.webp",
-    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/21/9c/0e/219c0e9d-36a8-3bed-c2f9-b96ec74cda8f/3-practice.png/600x1300bb.webp",
-    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/32/06/b7/3206b7d1-6edd-b6fe-009b-5deb989b2ff9/4-minimalpairs.png/600x1300bb.webp",
-    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/84/71/63/847163b3-6553-1564-9548-c1709e2e0f6f/5-phonemelist.png/600x1300bb.webp",
+    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/44/4c/49/444c49f4-1afc-1713-39b2-ff0700aa9e8f/01-lesson.png/600x1300bb.webp",
+    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/cd/07/fa/cd07fab4-98b7-bfed-cc7f-c1a313b91cd5/02-chart.png/600x1300bb.webp",
+    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/b6/ad/2b/b6ad2b07-8043-ff5a-f8e6-922d295b7d3b/03-ear.png/600x1300bb.webp",
+    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/51/f6/77/51f6775e-ba13-6ced-7a04-fc1e06d9d3ff/04-builder.png/600x1300bb.webp",
+    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/52/66/33/52663329-afe6-ac19-bba1-faa592939a3b/05-emotion.png/600x1300bb.webp",
+    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/81/b4/c8/81b4c862-8f51-8e8c-1749-63c67e4bd31b/06-learn.png/600x1300bb.webp",
   ],
   hrms: [
     "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/83/97/d7/8397d753-94d6-6f25-cd6b-e90169648dc4/01-dashboard.jpg/600x1300bb.webp",

@@ -501,27 +501,28 @@ export const MOBILE_APPS: MobileApp[] = [
   },
   {
     id: "phonics",
-    name: "Phonics Pronunciation Coach",
-    tagline: "Speak English clearly & confidently",
+    name: "LahLah Phonics",
+    tagline: "See the mouth, hear the sound, build the word",
     category: "Education · Language",
     blurb:
-      "Learn clear English pronunciation with synthetic phonics — hear every sound, word and sentence in a British or American accent, with IPA, articulation tips and out-loud practice. Fully offline.",
+      "Say English clearly — watch a drawn mouth shape each sound, hear it on its own, then build the word, in a British or an American accent. Fully offline.",
     about: [
-      "Phonics Pronunciation Coach helps adults speak English clearly and confidently. Built on proven synthetic-phonics methods, it covers the full curriculum — consonants, short and long vowels, digraphs, blends, vowel teams, diphthongs, r-controlled vowels and soft c/g — with IPA, a plain-language articulation tip and example words for every sound. Tap anything to hear it spoken instantly.",
-      "Practise out loud with minimal pairs, words and sentences in a British or American accent and a male or female voice, all working completely offline — a native SwiftUI app for focused pronunciation practice.",
+      "LahLah Phonics teaches clear English pronunciation in 79 short lessons, from consonants and short and long vowels to digraphs, blends, diphthongs and r-controlled vowels. A drawn mouth moves into the shape of each sound, the sound plays by itself, and picture words split into tiles you can tap or blend.",
+      "Practise with ear-training games, minimal pairs, tongue twisters and everyday phrases, and see how the voice rises and falls when a sentence is said eight ways. Switch between British and American on almost any screen: the symbols, sounds and words change with it. The app was called Phonics Pronunciation Coach before version 2.0.",
     ],
     highlights: [
-      "Full synthetic-phonics curriculum with IPA",
-      "British or American accent, male or female voice",
-      "Articulation tips and example words for every sound",
-      "Minimal-pairs practice — fully offline",
+      "79 short lessons with a moving mouth for every sound",
+      "British and American accents, checked against dictionaries",
+      "Sound chart with every English vowel and consonant",
+      "Three quick games: Ear Training, Sound Match and Word Builder",
+      "Works offline, with no account or ads",
     ],
     platform: "iPhone, iPad & Android",
-    tech: "SwiftUI · AVSpeech",
+    tech: "SwiftUI · Jetpack Compose",
     accent: "blue",
     ios: "https://apps.apple.com/app/id6782569616",
     android: "https://play.google.com/store/apps/details?id=com.tertiaryinfotech.phonicsapp",
-    github: "https://github.com/alfredang/phonicsapp",
+    github: "https://github.com/alfredang/lahlahphonicsapp",
   },
   {
     id: "hrms",
@@ -963,14 +964,13 @@ export const MOBILE_APPS: MobileApp[] = [
   },
   {
     id: "aiexams",
-    name: "Certificate Practice Exams",
-    playName: "AI Exams",
+    name: "TIA Exams",
     tagline: "Certification practice exams on the go",
     category: "Education · Certification",
     blurb:
       "The mobile practice app for Tertiary Exams — take the certification practice exams you own in a timed exam mode or an explained practice mode, with domain-by-domain score reports.",
     about: [
-      "Certificate Practice Exams is the mobile companion to Tertiary Exams (exams.tertiaryinfotech.com). Sign in with a 6-digit email code — no password — and take the certification practice exams already linked to your account, anywhere.",
+      "TIA Exams is the mobile companion to Tertiary Exams (exams.tertiaryinfotech.com). Sign in with a 6-digit email code — no password — and take the certification practice exams already linked to your account, anywhere.",
       "Exam mode mirrors the real test with a countdown timer, flagged questions, a review screen and automatic submission when time runs out. Practice mode checks each answer with its explanation and exam domain. Every attempt ends with a PASS/FAIL score report broken down by domain, and your history and scores sync with your Tertiary Exams account on the web.",
     ],
     highlights: [
