@@ -226,4 +226,14 @@ export const APP_SCREENSHOTS: Record<string, string[]> = {
     "/app-screenshots/elements-4.webp",
     "/app-screenshots/elements-5.webp",
   ],
+  quarks: [
+    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/16/0e/b3/160eb376-6247-217d-fe28-1fff1dafc3d0/01-chart.png/600x1300bb.webp",
+    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/dc/04/a0/dc04a0d8-dcd1-362c-6dc1-503c0ad451a2/02-top-quark.png/600x1300bb.webp",
+    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/e6/80/32/e68032ef-ca74-1e30-1edf-7953b129dc8e/03-proton.png/600x1300bb.webp",
+    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/4d/8e/2b/4d8e2b1e-1518-1e4a-26b1-5debfbe73efa/04-mass.png/600x1300bb.webp",
+    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/2d/77/77/2d7777a5-23b3-5c62-276c-d669d93d4798/05-timeline.png/600x1300bb.webp",
+    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/10/12/af/1012af02-9b01-ed81-a892-9f4098c33320/06-nobel.png/600x1300bb.webp",
+    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/7f/2d/68/7f2d6804-ead1-fd71-560a-733c3c69ed8a/07-photon.png/600x1300bb.webp",
+    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/52/3e/be/523ebe6a-f318-3f06-aa10-8d74e33a643b/08-quiz.png/600x1300bb.webp",
+  ],
 };

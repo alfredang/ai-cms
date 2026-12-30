@@ -67,6 +67,7 @@ const LOCAL_ICONS: Record<string, string> = {
   "sketchbook-studio": "lahlahsketchapp/Sketchbook/Assets",
   mindfulness: "lahlahzenapp/MindfulnessPractice/Resources/Assets",
   elements: "lahlahelementsapp/LahLahElements/Resources/Assets",
+  quarks: "lahlahquarksapp/LahLahQuarks/Resources/Assets",
 };
 
 /** The largest square iOS icon in the app's local project, if there is one. */

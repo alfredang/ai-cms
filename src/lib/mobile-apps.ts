@@ -1062,6 +1062,30 @@ export const MOBILE_APPS: MobileApp[] = [
     android: "https://play.google.com/store/apps/details?id=com.tertiaryinfotech.fractalexplorerapp",
     github: "https://github.com/alfredang/lahlahelementsapp",
   },
+  {
+    id: "quarks",
+    name: "LahLah Quarks",
+    tagline: "Play with the smallest things there are",
+    category: "Education · Science",
+    blurb:
+      "Meet the 17 fundamental particles of the Standard Model — pull a gluon until it snaps, build a proton from quarks, and see who found each particle, all offline.",
+    about: [
+      "LahLah Quarks puts the Standard Model on one chart: three generations of quarks and leptons, the gauge bosons and the Higgs boson. Colour it by family, charge or mass, pick a force to see which particles feel it, or switch to antimatter to meet the mirror twins.",
+      "Every particle has a moving picture that reacts to touch, along with its mass, charge, spin, lifetime and discovery. Put quarks together to make protons, neutrons and pions, then press play on the timeline to watch the chart fill up from the electron in 1897 to the Higgs boson in 2012.",
+    ],
+    highlights: [
+      "All 17 fundamental particles, with moving pictures you can touch",
+      "Build protons, neutrons and pions from quarks",
+      "Discovery timeline with the Nobel Prizes in Physics behind it",
+      "Ten-question quizzes with a fact after each answer",
+      "Works offline, with no account, ads or trackers",
+    ],
+    platform: "iPhone & iPad",
+    tech: "SwiftUI",
+    accent: "amber",
+    ios: "https://apps.apple.com/app/id6852945784",
+    github: "https://github.com/alfredang/lahlahquarksapp",
+  },
 ];
 
 export function getMobileApp(slug: string): MobileApp | undefined {
