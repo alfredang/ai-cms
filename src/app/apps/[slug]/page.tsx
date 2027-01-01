@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { HiArrowLeft, HiDevicePhoneMobile } from "react-icons/hi2";
+import { HiArrowLeft } from "react-icons/hi2";
 import { Container } from "@/components/layout/Container";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
@@ -66,6 +66,8 @@ export default async function AppDetailPage({
 
   const pageUrl = `${SITE_URL}/apps/${app.id}`;
   const shots = APP_SCREENSHOTS[app.id] ?? [];
+  // 3–4 fill the row; 5 or more are smaller so the next one peeks in and shows the row scrolls.
+  const shotHeight = shots.length <= 2 ? "h-[360px]" : shots.length <= 4 ? "h-[420px]" : "h-[380px]";
   const leadSource = `app-${app.id}-page`;
   const storeNames = app.ios && app.android ? "the App Store and Google Play" : app.android ? "Google Play" : "the App Store";
   const downloadUrls = [app.ios, app.android].filter((url): url is string => Boolean(url));
@@ -100,8 +102,8 @@ export default async function AppDetailPage({
     <>
       <Navbar />
       <main>
-        {/* HERO */}
-        <section className="relative py-10 md:py-14 overflow-hidden">
+        {/* APP: details and highlights beside every screenshot */}
+        <section className="relative py-6 overflow-hidden">
           <div
             className="glow-blob"
             style={{ top: "-10%", left: "-5%", width: 520, height: 520, background: "radial-gradient(circle, #5C00E5 0%, transparent 70%)" }}
@@ -110,154 +112,105 @@ export default async function AppDetailPage({
             className="glow-blob"
             style={{ top: "15%", right: "-10%", width: 460, height: 460, background: "radial-gradient(circle, rgba(89,235,253,0.45) 0%, transparent 70%)" }}
           />
-          <Container>
-            <Link
-              href="/mobile-app-development"
-              className="inline-flex items-center gap-2 text-sm text-(--color-muted) hover:text-(--color-cyan) transition mb-6"
-            >
-              <HiArrowLeft className="w-4 h-4" /> All mobile apps
-            </Link>
-            <div className="grid lg:grid-cols-12 gap-8 items-start relative">
-              <div className="lg:col-span-7">
-                <div className="kicker mb-4 flex items-center gap-2">
-                  <HiDevicePhoneMobile className="w-4 h-4 text-(--color-cyan)" />
-                  [ {app.category.toUpperCase()} · {app.platform.toUpperCase()} ]
-                </div>
-                <div className="flex items-center gap-4 md:gap-5 mb-5">
-                  <AppIcon app={app} className="w-20 h-20 md:w-24 md:h-24" eager />
-                  <div className="min-w-0">
-                    <h1 className="font-display text-[clamp(1.75rem,4.5vw,3.5rem)] font-extrabold leading-[1.05]">
-                      {app.name}
-                    </h1>
-                    <p className="mt-2 text-(--color-cyan) text-lg font-medium">{app.tagline}</p>
-                    {app.playName && (
-                      <p className="mt-1 text-sm text-(--color-muted)">On Google Play as “{app.playName}”</p>
-                    )}
+          <Container className="relative">
+            <div className="flex flex-col lg:flex-row lg:items-center gap-6 lg:gap-8">
+              {/* Takes whatever width the screenshots leave; splits in two when there are few or none. */}
+              <div className="@container lg:flex-1 lg:min-w-[28.75rem]">
+                <Link
+                  href="/mobile-app-development"
+                  className="inline-flex items-center gap-2 text-sm text-(--color-muted) hover:text-(--color-cyan) transition mb-3"
+                >
+                  <HiArrowLeft className="w-4 h-4" /> All mobile apps
+                </Link>
+                <div className="grid @4xl:grid-cols-[1.1fr_0.9fr] gap-x-10 gap-y-5 items-center">
+                  <div>
+                    <div className="kicker mb-3">
+                      [ {app.category.toUpperCase()} · {app.platform.toUpperCase()} ]
+                    </div>
+                    <div className="flex items-center gap-4 mb-4">
+                      <AppIcon app={app} className="w-18 h-18 md:w-20 md:h-20" eager />
+                      <div className="min-w-0">
+                        <h1 className="font-display text-[clamp(1.75rem,3vw,2.75rem)] font-extrabold leading-[1.05]">
+                          {app.name}
+                        </h1>
+                        <p className="mt-1 text-(--color-cyan) font-medium leading-snug">{app.tagline}</p>
+                        {app.playName && (
+                          <p className="mt-1 text-xs text-(--color-muted)">On Google Play as “{app.playName}”</p>
+                        )}
+                      </div>
+                    </div>
+                    <p className="text-(--color-muted) mb-4">{app.blurb}</p>
+                    <div className="flex flex-wrap items-center gap-2">
+                      {app.ios && <AppStoreBadge href={app.ios} />}
+                      {app.android && <GooglePlayBadge href={app.android} />}
+                      {app.github && <GithubRepoButton href={app.github} />}
+                    </div>
+                    <p className="mt-3 text-xs text-(--color-muted) font-mono">[ Free on {storeNames} · {app.tech} ]</p>
                   </div>
+                  <ul aria-label="Highlights" className="border-t border-white/10 pt-4 space-y-2 text-sm @4xl:border-t-0 @4xl:border-l @4xl:pt-0 @4xl:pl-10 @4xl:space-y-3 @4xl:text-base">
+                    {app.highlights.map((h) => (
+                      <li key={h} className="flex gap-3 leading-snug">
+                        <span className="text-(--color-green) font-mono" aria-hidden>✓</span>
+                        <span className="text-white/90">{h}</span>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
-                <p className="text-(--color-muted) text-lg max-w-2xl mb-6">{app.blurb}</p>
-                <div className="flex flex-wrap items-center gap-3">
-                  {app.ios && <AppStoreBadge href={app.ios} />}
-                  {app.android && <GooglePlayBadge href={app.android} />}
-                  {app.github && <GithubRepoButton href={app.github} />}
-                </div>
-                <p className="mt-5 text-xs text-(--color-muted) font-mono">[ Built by Tertiary Infotech Academy · {app.tech} ]</p>
               </div>
 
-              {/* Lead phone screenshot */}
-              {shots[0] && (
-                <div className="lg:col-span-5 flex justify-center lg:justify-end">
-                  <div className="glass p-3 rounded-3xl">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
+              {shots.length > 0 && (
+                <div
+                  role="region"
+                  aria-label={`${app.name} screenshots`}
+                  tabIndex={0}
+                  className="min-w-0 flex gap-3 overflow-x-auto snap-x p-0.5 rounded-xl focus-visible:outline-2 focus-visible:outline-(--color-cyan)"
+                >
+                  {shots.map((src, i) => (
+                    // eslint-disable-next-line @next/next/no-img-element
                     <img
-                      src={shots[0]}
-                      alt={`${app.name} app — main screen`}
-                      className="rounded-2xl w-auto max-h-[460px] object-contain"
-                      loading="eager"
+                      key={src}
+                      src={src}
+                      alt={i === 0 ? `${app.name} app — main screen` : `${app.name} screenshot ${i + 1}`}
+                      width={460}
+                      height={1000}
+                      className={`shrink-0 snap-start w-auto max-w-none rounded-xl ring-1 ring-white/10 ${shotHeight}`}
+                      loading={i < 4 ? "eager" : "lazy"}
                     />
-                  </div>
+                  ))}
                 </div>
               )}
             </div>
           </Container>
         </section>
 
-        {/* ABOUT + HIGHLIGHTS */}
-        <section className="relative py-8">
-          <Container>
-            <div className="grid lg:grid-cols-2 gap-10 items-start">
-              <div>
-                <div className="kicker mb-3">[ ABOUT THIS APP ]</div>
-                <h2 className="font-display text-[clamp(1.6rem,3vw,2.25rem)] font-extrabold leading-tight mb-4">
+        {/* ABOUT + LEAD FORM */}
+        <section className="relative py-6 overflow-hidden">
+          <Container className="relative">
+            <div className="grid lg:grid-cols-[0.9fr_1.1fr] gap-8 items-center">
+              <div className="min-w-0">
+                <h2 className="font-display text-[clamp(1.5rem,2.4vw,2rem)] font-extrabold leading-tight mb-3">
                   What <span className="gradient-text">{app.name}</span> does
                 </h2>
                 {app.about.map((para) => (
-                  <p key={para} className="text-(--color-muted) leading-relaxed mb-4">{para}</p>
+                  <p key={para} className="text-(--color-muted) leading-relaxed mb-3">{para}</p>
                 ))}
+                <div className="border-t border-white/10 mt-5 pt-5">
+                  <div className="kicker mb-3">[ WANT AN APP LIKE {app.name.toUpperCase()}? ]</div>
+                  <h2 className="font-display text-[clamp(1.5rem,2.4vw,2rem)] font-extrabold leading-tight mb-3">
+                    We design, build and ship native mobile apps
+                  </h2>
+                  <p className="text-(--color-muted)">
+                    {app.name} was designed, built and published by us — from a blank repo to the
+                    store. Tell us about your app idea and we will scope it on a free 30-minute call.
+                    See the full process on our{" "}
+                    <Link href="/mobile-app-development" className="text-(--color-cyan) hover:underline">
+                      mobile app development
+                    </Link>{" "}
+                    page.
+                  </p>
+                </div>
               </div>
-              <div className="glass p-6 md:p-7">
-                <div className="kicker mb-4">[ HIGHLIGHTS ]</div>
-                <ul className="space-y-3">
-                  {app.highlights.map((h) => (
-                    <li key={h} className="flex gap-3">
-                      <span className="text-(--color-green) font-mono mt-0.5">✓</span>
-                      <span className="text-white/90">{h}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-          </Container>
-        </section>
-
-        {/* SCREENSHOTS */}
-        {shots.length > 0 && (
-          <section className="relative py-8">
-            <Container>
-              <div className="kicker mb-5">[ SCREENSHOTS ]</div>
-              <div className="flex gap-5 overflow-x-auto pb-4 -mx-2 px-2 snap-x">
-                {shots.map((src, i) => (
-                  <div key={src} className="shrink-0 snap-start glass p-2 rounded-2xl">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src={src}
-                      alt={`${app.name} screenshot ${i + 1}`}
-                      className="rounded-xl h-[520px] w-auto object-contain"
-                      loading="lazy"
-                    />
-                  </div>
-                ))}
-              </div>
-            </Container>
-          </section>
-        )}
-
-        {/* DOWNLOAD CTA */}
-        <section className="relative py-8">
-          <Container>
-            <div className="glass p-6 md:p-8 flex flex-col md:flex-row md:items-center justify-between gap-5">
-              <div>
-                <h2 className="font-display text-xl md:text-2xl font-extrabold mb-1">Get {app.name}</h2>
-                <p className="text-sm text-(--color-muted)">Free on {storeNames}.</p>
-              </div>
-              <div className="flex flex-wrap items-center gap-3">
-                {app.ios && <AppStoreBadge href={app.ios} />}
-                {app.android && <GooglePlayBadge href={app.android} />}
-                {app.github && <GithubRepoButton href={app.github} />}
-              </div>
-            </div>
-          </Container>
-        </section>
-
-        {/* LEAD FORM — mobile app services */}
-        <section className="relative py-10 overflow-hidden">
-          <div
-            className="glow-blob"
-            style={{ top: "10%", left: "0", width: 460, height: 460, background: "radial-gradient(circle, #5C00E5 0%, transparent 70%)" }}
-          />
-          <Container className="relative">
-            <div className="grid lg:grid-cols-[0.8fr_1.2fr] gap-8 items-center">
-              <div className="min-w-0">
-              <div className="kicker mb-3">[ WANT AN APP LIKE {app.name.toUpperCase()}? ]</div>
-              <div className="min-w-0">
-              <h2 className="font-display text-[clamp(1.75rem,4vw,2.75rem)] font-extrabold leading-[1.08] mb-3">
-                We design, build and ship{" "}
-                <span className="gradient-text">native mobile apps</span>.
-              </h2>
-              <p className="text-(--color-muted) text-lg">
-                {app.name} was designed, built and published by us — from a blank repo to the
-                store. Tell us about your app idea and we will scope it on a free 30-minute call.
-              </p>
-            </div>
-            <MobileAppLeadForm source={leadSource} />
-            <p className="mt-5 text-center text-xs text-(--color-muted) font-mono">
-              [ See the full process on our{" "}
-              <Link href="/mobile-app-development" className="hover:text-(--color-cyan)">
-                mobile app development
-              </Link>{" "}
-              page ]
-            </p>
-              </div>
+              <MobileAppLeadForm source={leadSource} compact />
             </div>
           </Container>
         </section>
